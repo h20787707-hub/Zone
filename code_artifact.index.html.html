@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英語護照｜基礎級 — 拼單字與拖拉組句型自學網站</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeX 0.42s ease-in-out;
+    }
+
+    /* Drag & Drop Tile Styling */
+    .drag-tile {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .drag-tile:active {
+      cursor: grabbing;
+    }
+    .drag-tile.dragging-source {
+      opacity: 0.35;
+      transform: scale(0.95);
+    }
+
+    /* Floating Touch Ghost Element */
+    #touch-ghost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%) scale(1.08) rotate(-2deg);
+      box-shadow: 0 18px 30px -5px rgba(14, 165, 233, 0.35), 0 8px 12px -6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Drop Zone Highlight */
+    .drop-zone-active {
+      background-color: #e0f2fe !important;
+      border-color: #0284c7 !important;
+      box-shadow: inset 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    /* Print styling for Passport Certificate */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-modal, #certificate-modal * {
+        visibility: visible;
+      }
+      #certificate-modal {
+        position: fixed;
+        inset: 0;
+        background: white !important;
+        padding: 0 !important;
+      }
+      #certificate-card {
+        box-shadow: none !important;
+        border: 4px solid #f59e0b !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-sky-50 via-indigo-50/40 to-amber-50/60">
+
+  <!-- Top Header -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-sky-100 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-sky-200 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-black tracking-tight text-slate-800">英語護照｜基礎級</h1>
+            <span class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-amber-100 text-amber-800 border border-amber-200">拼單字與組句型</span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">點擊聽發音 • 字母積木與鍵盤拼字 • 拖拉排句型</p>
+        </div>
+      </div>
+
+      <!-- Global Controls: Speed, Sound Effect Mute, Stats -->
+      <div class="flex items-center gap-2">
+        <button id="speed-toggle-btn" onclick="toggleSpeechSpeed()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs sm:text-sm font-extrabold transition active:scale-95">
+          <span>🔊</span>
+          <span id="speed-label">正常語速 (1.0x)</span>
+        </button>
+
+        <button id="sfx-toggle-btn" onclick="toggleSfx()" class="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-base transition active:scale-95" title="開啟/關閉答題音效">
+          🔔
+        </button>
+
+        <div class="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-extrabold">
+          <span>⭐ 已拼對：</span>
+          <span id="header-spelled-count">0</span>
+          <span class="text-emerald-500">/ 195</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main 4 Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 pt-1 pb-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <button onclick="switchTab('spelling')" id="tab-spelling" class="nav-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition bg-sky-600 text-white shadow-md shadow-sky-200">
+        <span class="text-base sm:text-lg">✍️</span>
+        <span>拼單字練習</span>
+      </button>
+      <button onclick="switchTab('sentence')" id="tab-sentence" class="nav-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+        <span class="text-base sm:text-lg">🧩</span>
+        <span>拖拉組句型</span>
+      </button>
+      <button onclick="switchTab('vocab')" id="tab-vocab" class="nav-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+        <span class="text-base sm:text-lg">📖</span>
+        <span>單字總覽</span>
+      </button>
+      <button onclick="switchTab('sentences-list')" id="tab-sentences-list" class="nav-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+        <span class="text-base sm:text-lg">💬</span>
+        <span>句型總覽</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Floating Toast Message -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-bold border border-slate-700">
+      <span id="toast-icon">✨</span>
+      <span id="toast-msg">提示訊息</span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5">
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: SPELLING PRACTICE (✍️ 拼單字練習)                     -->
+    <!-- ============================================================ -->
+    <section id="view-spelling" class="max-w-3xl mx-auto space-y-4">
+      <!-- Top Control Bar: Word Pool & Mode Selector -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Deck Selector -->
+          <div class="flex items-center gap-2">
+            <span class="text-xs sm:text-sm font-extrabold text-slate-600">字庫：</span>
+            <select id="sp-deck-select" onchange="initSpellingDeck()" class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs sm:text-sm font-extrabold text-sky-900 focus:border-sky-500 outline-none">
+              <option value="all">全部單字 (195 個)</option>
+              <option value="3">3 個字母 (41 個)</option>
+              <option value="4">4 個字母 (72 個)</option>
+              <option value="5">5 個字母 (82 個)</option>
+              <option value="wrong">⭐ 錯題加強 (<span id="sp-wrong-opt-count">0</span> 個)</option>
+            </select>
+          </div>
+
+          <!-- Mode Toggle: Mode A (Letter Blocks) vs Mode B (Keyboard Typing) -->
+          <div class="flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
+            <button id="sp-mode-blocks-btn" onclick="setSpellingMode('blocks')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-indigo-700 shadow-sm transition">
+              🧱 字母積木拼字
+            </button>
+            <button id="sp-mode-type-btn" onclick="setSpellingMode('type')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-800 transition">
+              ⌨️ 鍵盤輸入拼寫
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-options for Block Mode & Progress -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs font-bold">
+          <div id="sp-distractor-wrap" class="flex items-center gap-2">
+            <span class="text-slate-500">積木難度：</span>
+            <button id="sp-dist-off" onclick="setDistractorMode(false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200 transition">純原單字字母</button>
+            <button id="sp-dist-on" onclick="setDistractorMode(true)" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition">+2 干擾字母挑戰</button>
+          </div>
+
+          <div class="flex items-center gap-3 ml-auto">
+            <span class="text-slate-500">本輪答對：<strong id="sp-session-score" class="text-emerald-600">0</strong> 題</span>
+            <span id="sp-progress-label" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">1 / 195</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty Wrong Words Notice -->
+      <div id="sp-empty-wrong" class="hidden bg-white rounded-3xl p-8 text-center border border-slate-200 space-y-3">
+        <div class="text-5xl">🎉</div>
+        <h3 class="text-xl font-black text-slate-800">太棒了！目前沒有錯題需要加強</h3>
+        <p class="text-sm text-slate-500">你可以切換到「全部單字」或各字母分類繼續挑戰拼字！</p>
+        <button onclick="document.getElementById('sp-deck-select').value='all'; initSpellingDeck();" class="px-5 py-2.5 rounded-xl bg-sky-600 text-white font-extrabold text-sm hover:bg-sky-700 transition">回到全部單字</button>
+      </div>
+
+      <!-- Main Spelling Card -->
+      <div id="sp-card" class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border-2 border-sky-100 space-y-6">
+        <!-- Prompt Header: Length Badge, Chinese Meaning, Audio Button -->
+        <div class="flex flex-col items-center text-center space-y-3">
+          <div class="flex items-center gap-2">
+            <span id="sp-word-len-badge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-black">3 個字母</span>
+            <span id="sp-word-pos-badge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-extrabold">n. 名詞</span>
+            <span id="sp-mastered-tag" class="hidden px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold">✅ 已拼對過</span>
+          </div>
+
+          <div class="space-y-1">
+            <p class="text-xs font-bold text-slate-400">請拼出這個中文意思的英文單字：</p>
+            <h2 id="sp-zh-prompt" class="text-3xl sm:text-4xl font-black text-slate-800 tracking-wide">美術；藝術</h2>
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-1">
+            <button onclick="speakSpellingTarget(1.0)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-sm shadow-md shadow-sky-200 transition active:scale-95">
+              <span>🔊</span> 聽發音
+            </button>
+            <button onclick="speakSpellingTarget(0.65)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold text-sm transition active:scale-95">
+              <span>🐢</span> 慢速拼讀
+            </button>
+          </div>
+        </div>
+
+        <!-- MODE A: LETTER BLOCKS SPELLING -->
+        <div id="sp-area-blocks" class="space-y-6">
+          <!-- Target Letter Slots (Supports both Click & Drag-and-Drop, NO numbers inside) -->
+          <div class="space-y-2">
+            <p class="text-center text-xs font-bold text-slate-400">點擊或拖拉下方字母積木填入格子（點錯可點格子退回）：</p>
+            <div id="sp-slots-container" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 min-h-[72px] p-3 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-200">
+              <!-- Slots generated dynamically -->
+            </div>
+          </div>
+
+          <!-- Scrambled Letter Tiles Pool -->
+          <div id="sp-tiles-pool" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 min-h-[64px]">
+            <!-- Letter tiles generated dynamically -->
+          </div>
+        </div>
+
+        <!-- MODE B: KEYBOARD TYPING SPELLING -->
+        <div id="sp-area-type" class="hidden space-y-5">
+          <div class="max-w-md mx-auto space-y-2">
+            <input type="text" id="sp-type-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="輸入英文單字..." class="w-full text-center text-3xl sm:text-4xl font-black tracking-[0.2em] py-3.5 px-4 rounded-2xl bg-slate-50 border-2 border-sky-300 focus:border-indigo-500 focus:bg-white outline-none text-slate-800" />
+            <p class="text-center text-xs font-bold text-slate-400">可使用電腦鍵盤或下方觸控鍵盤輸入，按 Enter 檢查答案</p>
+          </div>
+
+          <!-- On-Screen Touch QWERTY Keyboard for Tablets/Phones -->
+          <div id="sp-virtual-keyboard" class="bg-slate-100 p-2.5 sm:p-3 rounded-2xl border border-slate-200 space-y-1.5 select-none">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="sp-feedback" class="hidden rounded-2xl p-4 text-center space-y-1"></div>
+
+        <!-- Bottom Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
+          <div class="flex items-center gap-2">
+            <button id="sp-hint-btn" onclick="giveSpellingHint()" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-extrabold text-xs sm:text-sm transition active:scale-95">
+              💡 提示一個字母
+            </button>
+            <button id="sp-clear-btn" onclick="resetCurrentSpellingAttempt()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition active:scale-95">
+              ↺ 清除重拼
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <button onclick="prevSpellingWord()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-xs sm:text-sm transition">
+              ⬅️ 上一題
+            </button>
+            <button id="sp-check-btn" onclick="checkSpellingAnswer()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md shadow-indigo-200 transition active:scale-95">
+              ✓ 檢查答案
+            </button>
+            <button id="sp-next-btn" onclick="nextSpellingWord()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-md shadow-emerald-200 transition active:scale-95">
+              下一題 ➡️
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: DRAG & DROP SENTENCE BUILDER (🧩 拖拉組句型)           -->
+    <!-- ============================================================ -->
+    <section id="view-sentence" class="hidden max-w-4xl mx-auto space-y-4">
+      <!-- Top Level Selector Strip (1~10 Questions) -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-slate-800">🧩 拖拉單字積木組成正確句型</h2>
+            <p class="text-xs text-slate-500 font-bold">將下方積木<strong>拖拉</strong>到上方組合區，也可以在上方<strong>左右拖拉交換順序</strong>喔！</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="shuffleSentenceOrder()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-extrabold transition">
+              🔀 隨機出題
+            </button>
+            <button onclick="openCertificateModal()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold transition">
+              🏆 查看過關證書 (<span id="sent-cleared-count">0</span>/10)
+            </button>
+          </div>
+        </div>
+
+        <!-- 10 Question Number Pills -->
+        <div id="sent-level-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Main Sentence Builder Workspace -->
+      <div id="sent-workspace" class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border-2 border-indigo-100 space-y-6">
+        <!-- Question Prompt & Audio Button -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div class="space-y-1">
+            <span id="sent-q-badge" class="inline-block px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-black">第 1 / 10 題</span>
+            <h3 id="sent-zh-prompt" class="text-2xl sm:text-3xl font-black text-slate-800">你好嗎？</h3>
+          </div>
+
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <button onclick="speakSentencePrompt(1.0)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-sm shadow-md shadow-sky-200 transition active:scale-95">
+              <span>🔊</span> 聽句型提示
+            </button>
+            <button onclick="speakSentencePrompt(0.7)" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold text-sm transition active:scale-95" title="慢速跟讀">
+              <span>🐢</span> 慢速
+            </button>
+          </div>
+        </div>
+
+        <!-- UPPER ZONE: Sentence Composition Slot (Drop Target + Reorderable) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 px-1">
+            <span>📥 句子組合區（把單字積木拖拉到這裡，可左右拖拉調整順序）：</span>
+            <span id="sent-slot-counter" class="text-sky-600">已放 0 個積木</span>
+          </div>
+
+          <div id="sent-answer-zone" data-zone="answer" class="min-h-[96px] p-4 rounded-3xl bg-sky-50/70 border-2 border-dashed border-sky-300 flex flex-wrap items-center gap-2.5 sm:gap-3 transition-all">
+            <span id="sent-placeholder" class="w-full text-center text-sm sm:text-base font-extrabold text-sky-400 pointer-events-none">
+              👆 用滑鼠或手指把下方的彩色單字積木拖拉進來！
+            </span>
+          </div>
+        </div>
+
+        <!-- LOWER ZONE: Scrambled Word & Punctuation Blocks Pool -->
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-slate-500 px-1">
+            <span>🧱 單字積木池（也可直接點擊積木快速移入或移出）：</span>
+          </div>
+          <div id="sent-pool-zone" data-zone="pool" class="min-h-[88px] p-4 rounded-3xl bg-slate-50 border-2 border-slate-200/80 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 transition-all">
+            <!-- Draggable Word Tiles generated by JS -->
+          </div>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="sent-feedback" class="hidden rounded-2xl p-4 text-center font-extrabold text-sm sm:text-base"></div>
+
+        <!-- Action Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <button onclick="resetCurrentSentence()" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm transition active:scale-95">
+            ↺ 重新排一次
+          </button>
+
+          <div class="flex items-center gap-2.5 ml-auto">
+            <button id="sent-check-btn" onclick="checkSentenceAnswer()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm sm:text-base shadow-md shadow-indigo-200 transition active:scale-95">
+              ✓ 檢查句子
+            </button>
+            <button id="sent-next-btn" onclick="nextSentenceQuestion()" class="hidden px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm sm:text-base shadow-md shadow-emerald-200 transition active:scale-95 animate-pop">
+              下一題 ➡️
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 3: VOCABULARY OVERVIEW (📖 單字總覽)                      -->
+    <!-- ============================================================ -->
+    <section id="view-vocab" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <!-- Category Filter Buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setVocabFilter('all')" data-vf="all" class="vf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-600 text-white shadow-sm transition">
+              全部單字 (195)
+            </button>
+            <button onclick="setVocabFilter('3')" data-vf="3" class="vf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+              3 個字母 (41)
+            </button>
+            <button onclick="setVocabFilter('4')" data-vf="4" class="vf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+              4 個字母 (72)
+            </button>
+            <button onclick="setVocabFilter('5')" data-vf="5" class="vf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+              5 個字母 (82)
+            </button>
+            <button onclick="setVocabFilter('wrong')" data-vf="wrong" class="vf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+              ⭐ 錯題加強 (<span id="vf-wrong-count">0</span>)
+            </button>
+          </div>
+
+          <!-- Hide Chinese Switch -->
+          <label class="inline-flex items-center cursor-pointer select-none bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 transition self-start md:self-auto">
+            <input type="checkbox" id="vf-hide-zh" onchange="renderVocabOverview()" class="sr-only peer" />
+            <div class="relative w-10 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+            <span class="ms-2.5 text-xs sm:text-sm font-extrabold text-slate-700">🙈 遮住中文自我考驗</span>
+          </label>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative">
+          <input type="text" id="vf-search" oninput="renderVocabOverview()" placeholder="搜尋英文單字或中文意思（例如：apple、蘋果、cat...）" class="w-full pl-11 pr-10 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-sm sm:text-base font-bold transition" />
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <button id="vf-clear-btn" onclick="document.getElementById('vf-search').value=''; renderVocabOverview();" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 font-bold p-1">✕</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between px-1 text-xs sm:text-sm text-slate-500 font-bold">
+        <span>💡 點擊任何單字卡即可聽英語發音，點「✍️ 練習」可直接跳到該單字拼字！</span>
+        <span id="vf-count-label" class="text-sky-700">顯示 195 個單字</span>
+      </div>
+
+      <div id="vf-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 4: SENTENCES OVERVIEW (💬 句型總覽)                       -->
+    <!-- ============================================================ -->
+    <section id="view-sentences-list" class="max-w-4xl mx-auto hidden space-y-5">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-black text-slate-800">💬 基礎級 10 大必學句型總覽</h2>
+          <p class="text-xs text-slate-500 font-bold">點擊句型可聽真人發音與自然回答示範，或點「🧩 排句型」進行拖拉練習</p>
+        </div>
+
+        <label class="inline-flex items-center cursor-pointer select-none bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 transition">
+          <input type="checkbox" id="sl-hide-zh" onchange="renderSentencesList()" class="sr-only peer" />
+          <div class="relative w-10 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+          <span class="ms-2.5 text-xs sm:text-sm font-extrabold text-slate-700">🙈 遮住中文</span>
+        </label>
+      </div>
+
+      <div id="sl-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- MODAL: COMPLETION CERTIFICATE (🎉 英語護照｜基礎級過關證書)     -->
+  <!-- ============================================================ -->
+  <div id="certificate-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div id="certificate-card" class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-10 shadow-2xl border-4 border-amber-400 text-center space-y-5 relative animate-pop my-auto">
+      <button onclick="closeCertificateModal()" class="no-print absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-black flex items-center justify-center transition">✕</button>
+
+      <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black tracking-widest uppercase">
+        <span>🏅</span> ENGLISH PASSPORT CERTIFICATE
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-800">英語護照｜基礎級過關證書</h2>
+
+      <!-- Editable Student Name & Class -->
+      <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200 space-y-3">
+        <p class="text-xs font-bold text-slate-500">請輸入你的班級與姓名（將直接印在證書上）：</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-md mx-auto">
+          <input type="text" id="cert-class-input" placeholder="班級（例：三年二班）" class="px-3.5 py-2 rounded-xl bg-white border border-amber-300 text-center font-extrabold text-sm text-slate-800 outline-none focus:ring-2 focus:ring-amber-400" />
+          <input type="text" id="cert-name-input" placeholder="姓名（例：王小明）" class="px-3.5 py-2 rounded-xl bg-white border border-amber-300 text-center font-extrabold text-sm text-slate-800 outline-none focus:ring-2 focus:ring-amber-400" />
+        </div>
+      </div>
+
+      <p class="text-sm sm:text-base font-bold text-slate-600 leading-relaxed">
+        表現非常優異！已完成「英語護照｜基礎級」單字拼寫與句型重組挑戰，特頒發此證書以資鼓勵！
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto bg-slate-50 p-4 rounded-2xl border border-slate-200">
+        <div>
+          <div class="text-xs font-bold text-slate-400">句型過關數</div>
+          <div id="cert-sent-stat" class="text-2xl font-black text-indigo-600">10 / 10 句</div>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-slate-400">單字拼對累積</div>
+          <div id="cert-word-stat" class="text-2xl font-black text-emerald-600">0 個單字</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-bold text-slate-400 pt-2 border-t border-slate-100">
+        <span id="cert-today-date">頒發日期：2026/12/04</span>
+        <span>認證章：🌟 英語護照小達人</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2 no-print">
+        <button onclick="window.print()" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-md transition">
+          🖨️ 列印 / 另存 PDF 證書
+        </button>
+        <button onclick="closeCertificateModal()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm transition">
+          繼續練習
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200/80 py-4 text-center text-xs font-bold text-slate-400 mt-8 no-print">
+    <p>英語護照｜基礎級 — 拼單字與拖拉組句型自學網站 • 支援電腦滑鼠與平板觸控操作</p>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT DATA & INTERACTIVE LOGIC                          -->
+  <!-- ============================================================ -->
+  <script>
+    /**
+     * 1. COMPLETE VOCABULARY DATA (195 Words: 41 x 3-letter, 72 x 4-letter, 82 x 5-letter)
+     */
+    const VOCAB_DATA = [
+      // === 3 個字母 (41個) ===
+      { word: "art", len: 3, pos: "n. 名詞", zh: "美術；藝術" },
+      { word: "bad", len: 3, pos: "adj. 形容詞", zh: "壞的；糟糕的" },
+      { word: "bag", len: 3, pos: "n. 名詞", zh: "袋子；書包" },
+      { word: "bed", len: 3, pos: "n. 名詞", zh: "床" },
+      { word: "bee", len: 3, pos: "n. 名詞", zh: "蜜蜂" },
+      { word: "boy", len: 3, pos: "n. 名詞", zh: "男孩" },
+      { word: "buy", len: 3, pos: "v. 動詞", zh: "買" },
+      { word: "cap", len: 3, pos: "n. 名詞", zh: "鴨舌帽；帽子" },
+      { word: "cat", len: 3, pos: "n. 名詞", zh: "貓" },
+      { word: "cow", len: 3, pos: "n. 名詞", zh: "乳牛；母牛" },
+      { word: "dad", len: 3, pos: "n. 名詞", zh: "爸爸" },
+      { word: "dog", len: 3, pos: "n. 名詞", zh: "狗" },
+      { word: "ear", len: 3, pos: "n. 名詞", zh: "耳朵" },
+      { word: "eat", len: 3, pos: "v. 動詞", zh: "吃" },
+      { word: "egg", len: 3, pos: "n. 名詞", zh: "蛋" },
+      { word: "eye", len: 3, pos: "n. 名詞", zh: "眼睛" },
+      { word: "fan", len: 3, pos: "n. 名詞", zh: "電風扇；扇子" },
+      { word: "hat", len: 3, pos: "n. 名詞", zh: "帽子" },
+      { word: "job", len: 3, pos: "n. 名詞", zh: "工作" },
+      { word: "key", len: 3, pos: "n. 名詞", zh: "鑰匙" },
+      { word: "kid", len: 3, pos: "n. 名詞", zh: "小孩" },
+      { word: "leg", len: 3, pos: "n. 名詞", zh: "腿" },
+      { word: "man", len: 3, pos: "n. 名詞", zh: "男人（單數）" },
+      { word: "men", len: 3, pos: "n. 名詞", zh: "男人們（複數）" },
+      { word: "mom", len: 3, pos: "n. 名詞", zh: "媽媽" },
+      { word: "mop", len: 3, pos: "n./v. 名詞/動詞", zh: "拖把；拖地" },
+      { word: "old", len: 3, pos: "adj. 形容詞", zh: "老的；舊的" },
+      { word: "one", len: 3, pos: "num. 數字", zh: "一" },
+      { word: "pen", len: 3, pos: "n. 名詞", zh: "原子筆" },
+      { word: "pet", len: 3, pos: "n. 名詞", zh: "寵物" },
+      { word: "pie", len: 3, pos: "n. 名詞", zh: "派；餡餅" },
+      { word: "pig", len: 3, pos: "n. 名詞", zh: "豬" },
+      { word: "red", len: 3, pos: "adj./n. 形容詞/名詞", zh: "紅色的；紅色" },
+      { word: "say", len: 3, pos: "v. 動詞", zh: "說" },
+      { word: "sea", len: 3, pos: "n. 名詞", zh: "海；海洋" },
+      { word: "six", len: 3, pos: "num. 數字", zh: "六" },
+      { word: "son", len: 3, pos: "n. 名詞", zh: "兒子" },
+      { word: "tea", len: 3, pos: "n. 名詞", zh: "茶" },
+      { word: "ten", len: 3, pos: "num. 數字", zh: "十" },
+      { word: "two", len: 3, pos: "num. 數字", zh: "二" },
+      { word: "zoo", len: 3, pos: "n. 名詞", zh: "動物園" },
+
+      // === 4 個字母 (72個) ===
+      { word: "aunt", len: 4, pos: "n. 名詞", zh: "阿姨；姑姑；伯母" },
+      { word: "baby", len: 4, pos: "n. 名詞", zh: "嬰兒；寶寶" },
+      { word: "back", len: 4, pos: "n./adv. 名詞/副詞", zh: "背部；回來" },
+      { word: "bank", len: 4, pos: "n. 名詞", zh: "銀行" },
+      { word: "bear", len: 4, pos: "n. 名詞", zh: "熊" },
+      { word: "beef", len: 4, pos: "n. 名詞", zh: "牛肉" },
+      { word: "bird", len: 4, pos: "n. 名詞", zh: "鳥" },
+      { word: "blue", len: 4, pos: "adj./n. 形容詞/名詞", zh: "藍色的；藍色" },
+      { word: "book", len: 4, pos: "n. 名詞", zh: "書本" },
+      { word: "busy", len: 4, pos: "adj. 形容詞", zh: "忙碌的" },
+      { word: "cake", len: 4, pos: "n. 名詞", zh: "蛋糕" },
+      { word: "coat", len: 4, pos: "n. 名詞", zh: "外套；大衣" },
+      { word: "cold", len: 4, pos: "adj. 形容詞", zh: "冷的；寒冷的" },
+      { word: "cook", len: 4, pos: "v./n. 動詞/名詞", zh: "煮飯；廚師" },
+      { word: "cute", len: 4, pos: "adj. 形容詞", zh: "可愛的" },
+      { word: "desk", len: 4, pos: "n. 名詞", zh: "書桌；課桌" },
+      { word: "door", len: 4, pos: "n. 名詞", zh: "門" },
+      { word: "draw", len: 4, pos: "v. 動詞", zh: "畫畫" },
+      { word: "duck", len: 4, pos: "n. 名詞", zh: "鴨子" },
+      { word: "face", len: 4, pos: "n. 名詞", zh: "臉" },
+      { word: "feet", len: 4, pos: "n. 名詞", zh: "雙腳（foot 的複數）" },
+      { word: "fish", len: 4, pos: "n. 名詞", zh: "魚" },
+      { word: "five", len: 4, pos: "num. 數字", zh: "五" },
+      { word: "food", len: 4, pos: "n. 名詞", zh: "食物" },
+      { word: "foot", len: 4, pos: "n. 名詞", zh: "腳（單數）" },
+      { word: "four", len: 4, pos: "num. 數字", zh: "四" },
+      { word: "free", len: 4, pos: "adj. 形容詞", zh: "有空的；免費的" },
+      { word: "frog", len: 4, pos: "n. 名詞", zh: "青蛙" },
+      { word: "full", len: 4, pos: "adj. 形容詞", zh: "飽的；滿的" },
+      { word: "girl", len: 4, pos: "n. 名詞", zh: "女孩" },
+      { word: "glue", len: 4, pos: "n. 名詞", zh: "膠水" },
+      { word: "good", len: 4, pos: "adj. 形容詞", zh: "好的；棒的" },
+      { word: "gray", len: 4, pos: "adj./n. 形容詞/名詞", zh: "灰色的；灰色" },
+      { word: "grow", len: 4, pos: "v. 動詞", zh: "成長；種植" },
+      { word: "hair", len: 4, pos: "n. 名詞", zh: "頭髮" },
+      { word: "hand", len: 4, pos: "n. 名詞", zh: "手" },
+      { word: "head", len: 4, pos: "n. 名詞", zh: "頭" },
+      { word: "here", len: 4, pos: "adv. 副詞", zh: "這裡" },
+      { word: "home", len: 4, pos: "n. 名詞", zh: "家" },
+      { word: "lake", len: 4, pos: "n. 名詞", zh: "湖泊" },
+      { word: "lamp", len: 4, pos: "n. 名詞", zh: "檯燈；燈" },
+      { word: "lazy", len: 4, pos: "adj. 形容詞", zh: "懶惰的" },
+      { word: "left", len: 4, pos: "adj./n. 形容詞/名詞", zh: "左邊的；左邊" },
+      { word: "lion", len: 4, pos: "n. 名詞", zh: "獅子" },
+      { word: "live", len: 4, pos: "v. 動詞", zh: "居住；生活" },
+      { word: "math", len: 4, pos: "n. 名詞", zh: "數學" },
+      { word: "meal", len: 4, pos: "n. 名詞", zh: "一餐；膳食" },
+      { word: "mice", len: 4, pos: "n. 名詞", zh: "老鼠們（mouse 的複數）" },
+      { word: "milk", len: 4, pos: "n. 名詞", zh: "牛奶" },
+      { word: "name", len: 4, pos: "n. 名詞", zh: "名字" },
+      { word: "nice", len: 4, pos: "adj. 形容詞", zh: "美好的；友善的" },
+      { word: "nine", len: 4, pos: "num. 數字", zh: "九" },
+      { word: "nose", len: 4, pos: "n. 名詞", zh: "鼻子" },
+      { word: "park", len: 4, pos: "n. 名詞", zh: "公園" },
+      { word: "pink", len: 4, pos: "adj./n. 形容詞/名詞", zh: "粉紅色的；粉紅色" },
+      { word: "pork", len: 4, pos: "n. 名詞", zh: "豬肉" },
+      { word: "read", len: 4, pos: "v. 動詞", zh: "閱讀" },
+      { word: "rice", len: 4, pos: "n. 名詞", zh: "米飯" },
+      { word: "shop", len: 4, pos: "n./v. 名詞/動詞", zh: "商店；購物" },
+      { word: "sick", len: 4, pos: "adj. 形容詞", zh: "生病的" },
+      { word: "sofa", len: 4, pos: "n. 名詞", zh: "沙發" },
+      { word: "soup", len: 4, pos: "n. 名詞", zh: "湯" },
+      { word: "talk", len: 4, pos: "v. 動詞", zh: "說話；交談" },
+      { word: "tall", len: 4, pos: "adj. 形容詞", zh: "高的" },
+      { word: "test", len: 4, pos: "n. 名詞", zh: "考試；測驗" },
+      { word: "thin", len: 4, pos: "adj. 形容詞", zh: "瘦的；薄的" },
+      { word: "wall", len: 4, pos: "n. 名詞", zh: "牆壁" },
+      { word: "wash", len: 4, pos: "v. 動詞", zh: "洗" },
+      { word: "wear", len: 4, pos: "v. 動詞", zh: "穿；戴" },
+      { word: "well", len: 4, pos: "adv./adj. 副詞/形容詞", zh: "好地；健康的" },
+      { word: "work", len: 4, pos: "v./n. 動詞/名詞", zh: "工作" },
+      { word: "zero", len: 4, pos: "num. 數字", zh: "零" },
+
+      // === 5 個字母 (82個) ===
+      { word: "actor", len: 5, pos: "n. 名詞", zh: "男演員；演員" },
+      { word: "angry", len: 5, pos: "adj. 形容詞", zh: "生氣的" },
+      { word: "apple", len: 5, pos: "n. 名詞", zh: "蘋果" },
+      { word: "beach", len: 5, pos: "n. 名詞", zh: "海灘" },
+      { word: "black", len: 5, pos: "adj./n. 形容詞/名詞", zh: "黑色的；黑色" },
+      { word: "bored", len: 5, pos: "adj. 形容詞", zh: "無聊的" },
+      { word: "bread", len: 5, pos: "n. 名詞", zh: "麵包" },
+      { word: "brown", len: 5, pos: "adj./n. 形容詞/名詞", zh: "棕色的；咖啡色" },
+      { word: "candy", len: 5, pos: "n. 名詞", zh: "糖果" },
+      { word: "chair", len: 5, pos: "n. 名詞", zh: "椅子" },
+      { word: "class", len: 5, pos: "n. 名詞", zh: "班級；課堂" },
+      { word: "clean", len: 5, pos: "adj./v. 形容詞/動詞", zh: "乾淨的；打掃" },
+      { word: "color", len: 5, pos: "n. 名詞", zh: "顏色" },
+      { word: "daddy", len: 5, pos: "n. 名詞", zh: "爹地；爸爸" },
+      { word: "dress", len: 5, pos: "n. 名詞", zh: "洋裝；連身裙" },
+      { word: "drink", len: 5, pos: "v./n. 動詞/名詞", zh: "喝；飲料" },
+      { word: "eight", len: 5, pos: "num. 數字", zh: "八" },
+      { word: "fifty", len: 5, pos: "num. 數字", zh: "五十" },
+      { word: "first", len: 5, pos: "adj./adv. 形容詞/副詞", zh: "第一的；首先" },
+      { word: "floor", len: 5, pos: "n. 名詞", zh: "地板；樓層" },
+      { word: "forty", len: 5, pos: "num. 數字", zh: "四十" },
+      { word: "fruit", len: 5, pos: "n. 名詞", zh: "水果" },
+      { word: "grape", len: 5, pos: "n. 名詞", zh: "葡萄" },
+      { word: "green", len: 5, pos: "adj./n. 形容詞/名詞", zh: "綠色的；綠色" },
+      { word: "happy", len: 5, pos: "adj. 形容詞", zh: "快樂的；開心的" },
+      { word: "heavy", len: 5, pos: "adj. 形容詞", zh: "重的" },
+      { word: "hippo", len: 5, pos: "n. 名詞", zh: "河馬" },
+      { word: "horse", len: 5, pos: "n. 名詞", zh: "馬" },
+      { word: "house", len: 5, pos: "n. 名詞", zh: "房子" },
+      { word: "juice", len: 5, pos: "n. 名詞", zh: "果汁" },
+      { word: "koala", len: 5, pos: "n. 名詞", zh: "無尾熊" },
+      { word: "lemon", len: 5, pos: "n. 名詞", zh: "檸檬" },
+      { word: "lunch", len: 5, pos: "n. 名詞", zh: "午餐" },
+      { word: "mommy", len: 5, pos: "n. 名詞", zh: "媽咪；媽媽" },
+      { word: "money", len: 5, pos: "n. 名詞", zh: "錢" },
+      { word: "mouse", len: 5, pos: "n. 名詞", zh: "老鼠；滑鼠" },
+      { word: "mouth", len: 5, pos: "n. 名詞", zh: "嘴巴" },
+      { word: "music", len: 5, pos: "n. 名詞", zh: "音樂" },
+      { word: "nurse", len: 5, pos: "n. 名詞", zh: "護理師；護士" },
+      { word: "panda", len: 5, pos: "n. 名詞", zh: "熊貓" },
+      { word: "pants", len: 5, pos: "n. 名詞", zh: "長褲" },
+      { word: "paper", len: 5, pos: "n. 名詞", zh: "紙張" },
+      { word: "peach", len: 5, pos: "n. 名詞", zh: "水蜜桃；桃子" },
+      { word: "pizza", len: 5, pos: "n. 名詞", zh: "披薩" },
+      { word: "right", len: 5, pos: "adj./n. 形容詞/名詞", zh: "右邊的；正確的" },
+      { word: "river", len: 5, pos: "n. 名詞", zh: "河流" },
+      { word: "ruler", len: 5, pos: "n. 名詞", zh: "尺" },
+      { word: "salad", len: 5, pos: "n. 名詞", zh: "沙拉" },
+      { word: "seven", len: 5, pos: "num. 數字", zh: "七" },
+      { word: "sheep", len: 5, pos: "n. 名詞", zh: "綿羊" },
+      { word: "shelf", len: 5, pos: "n. 名詞", zh: "架子；書架" },
+      { word: "shirt", len: 5, pos: "n. 名詞", zh: "襯衫" },
+      { word: "shoes", len: 5, pos: "n. 名詞", zh: "鞋子" },
+      { word: "short", len: 5, pos: "adj. 形容詞", zh: "矮的；短的" },
+      { word: "sixty", len: 5, pos: "num. 數字", zh: "六十" },
+      { word: "skirt", len: 5, pos: "n. 名詞", zh: "裙子" },
+      { word: "smart", len: 5, pos: "adj. 形容詞", zh: "聰明的" },
+      { word: "snake", len: 5, pos: "n. 名詞", zh: "蛇" },
+      { word: "socks", len: 5, pos: "n. 名詞", zh: "襪子" },
+      { word: "store", len: 5, pos: "n. 名詞", zh: "商店" },
+      { word: "story", len: 5, pos: "n. 名詞", zh: "故事" },
+      { word: "study", len: 5, pos: "v. 動詞", zh: "讀書；學習" },
+      { word: "sweep", len: 5, pos: "v. 動詞", zh: "打掃；掃地" },
+      { word: "sweet", len: 5, pos: "adj. 形容詞", zh: "甜的；貼心的" },
+      { word: "table", len: 5, pos: "n. 名詞", zh: "桌子；餐桌" },
+      { word: "taste", len: 5, pos: "v. 動詞", zh: "品嚐；嚐起來" },
+      { word: "teeth", len: 5, pos: "n. 名詞", zh: "牙齒（tooth 的複數）" },
+      { word: "there", len: 5, pos: "adv. 副詞", zh: "那裡" },
+      { word: "third", len: 5, pos: "adj./adv. 形容詞/副詞", zh: "第三的" },
+      { word: "three", len: 5, pos: "num. 數字", zh: "三" },
+      { word: "tiger", len: 5, pos: "n. 名詞", zh: "老虎" },
+      { word: "tired", len: 5, pos: "adj. 形容詞", zh: "疲倦的；累的" },
+      { word: "tooth", len: 5, pos: "n. 名詞", zh: "牙齒（單數）" },
+      { word: "towel", len: 5, pos: "n. 名詞", zh: "毛巾" },
+      { word: "uncle", len: 5, pos: "n. 名詞", zh: "叔叔；伯伯；舅舅" },
+      { word: "water", len: 5, pos: "n. 名詞", zh: "水" },
+      { word: "white", len: 5, pos: "adj./n. 形容詞/名詞", zh: "白色的；白色" },
+      { word: "woman", len: 5, pos: "n. 名詞", zh: "女人" },
+      { word: "write", len: 5, pos: "v. 動詞", zh: "寫" },
+      { word: "young", len: 5, pos: "adj. 形容詞", zh: "年輕的" },
+      { word: "yummy", len: 5, pos: "adj. 形容詞", zh: "好吃的；美味的" },
+      { word: "zebra", len: 5, pos: "n. 名詞", zh: "斑馬" }
+    ];
+
+    /**
+     * 2. 10 PRACTICAL SENTENCES DATA
+     */
+    const SENTENCES_DATA = [
+      { id: 1, en: "How are you?", zh: "你好嗎？", replyEn: "I'm fine, thank you.", replyZh: "我很好，謝謝你。", tokens: ["How", "are", "you", "?"] },
+      { id: 2, en: "Come here, please.", zh: "請過來這裡。", replyEn: "Okay, I'm coming.", replyZh: "好的，我來了。", tokens: ["Come", "here,", "please", "."] },
+      { id: 3, en: "What's your name?", zh: "你叫什麼名字？", replyEn: "My name is Amy.", replyZh: "我的名字是艾咪。", tokens: ["What's", "your", "name", "?"] },
+      { id: 4, en: "How old are you?", zh: "你幾歲？", replyEn: "I am ten years old.", replyZh: "我十歲。", tokens: ["How", "old", "are", "you", "?"] },
+      { id: 5, en: "It's a yellow eraser.", zh: "它是一塊黃色的橡皮擦。", replyEn: "It is very cute.", replyZh: "它非常可愛。", tokens: ["It's", "a", "yellow", "eraser", "."] },
+      { id: 6, en: "I can dance.", zh: "我會跳舞。", replyEn: "You are so smart!", replyZh: "你真聰明！", tokens: ["I", "can", "dance", "."] },
+      { id: 7, en: "She's my mother.", zh: "她是我的媽媽。", replyEn: "Nice to meet you!", replyZh: "很高興認識妳！", tokens: ["She's", "my", "mother", "."] },
+      { id: 8, en: "How's the weather?", zh: "天氣如何？", replyEn: "It's sunny and warm.", replyZh: "天氣晴朗又溫暖。", tokens: ["How's", "the", "weather", "?"] },
+      { id: 9, en: "Are you hungry?", zh: "你餓嗎？", replyEn: "Yes, I want some rice.", replyZh: "是的，我想吃一些飯。", tokens: ["Are", "you", "hungry", "?"] },
+      { id: 10, en: "Do you like apples?", zh: "你喜歡蘋果嗎？", replyEn: "Yes, I do. They are sweet!", replyZh: "是的，我喜歡。它們很甜！", tokens: ["Do", "you", "like", "apples", "?"] }
+    ];
+
+    /**
+     * 3. GLOBAL STATE & PERSISTENCE
+     */
+    let speechRate = 1.0;
+    let sfxEnabled = true;
+
+    let spelledWords = new Set(JSON.parse(localStorage.getItem('ep_basic_spelled') || '[]'));
+    let wrongWords = new Set(JSON.parse(localStorage.getItem('ep_basic_wrong') || '[]'));
+    let clearedSentences = new Set(JSON.parse(localStorage.getItem('ep_basic_sentences') || '[]'));
+
+    // Spelling State
+    let spDeck = [];
+    let spIdx = 0;
+    let spMode = 'blocks';
+    let spUseDistractors = false;
+    let spSessionScore = 0;
+    let spSlots = [];
+    let spTiles = [];
+    let spAnsweredCorrectly = false;
+
+    // Sentence Drag & Drop State
+    let sentIdx = 0;
+    let sentAnswerTiles = [];
+    let sentPoolTiles = [];
+
+    // Vocab Overview State
+    let vocabFilter = 'all';
+
+    function saveLocalState() {
+      localStorage.setItem('ep_basic_spelled', JSON.stringify([...spelledWords]));
+      localStorage.setItem('ep_basic_wrong', JSON.stringify([...wrongWords]));
+      localStorage.setItem('ep_basic_sentences', JSON.stringify([...clearedSentences]));
+      updateHeaderStats();
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('header-spelled-count').textContent = spelledWords.size;
+      const wrongOpt = document.getElementById('sp-wrong-opt-count');
+      if (wrongOpt) wrongOpt.textContent = wrongWords.size;
+      const vfWrong = document.getElementById('vf-wrong-count');
+      if (vfWrong) vfWrong.textContent = wrongWords.size;
+      const sentClearedEl = document.getElementById('sent-cleared-count');
+      if (sentClearedEl) sentClearedEl.textContent = clearedSentences.size;
+    }
+
+    /**
+     * 4. AUDIO: WEB SPEECH API & WEB AUDIO API SOUND EFFECTS
+     */
+    function speakText(text, customRate = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('⚠️ 您的瀏覽器不支援語音朗讀功能');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = customRate !== null ? customRate : speechRate;
+      utter.pitch = 1.05;
+
+      const voices = window.speechSynthesis.getVoices();
+      const voice = voices.find(v => v.lang.includes('en-US') && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural'))) ||
+                    voices.find(v => v.lang.includes('en'));
+      if (voice) utter.voice = voice;
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleSpeechSpeed() {
+      speechRate = speechRate === 1.0 ? 0.7 : 1.0;
+      document.getElementById('speed-label').textContent = speechRate === 1.0 ? '正常語速 (1.0x)' : '慢速跟讀 (0.7x)';
+      showToast(speechRate === 1.0 ? '🔊 已切換為正常語速 (1.0x)' : '🐢 已切換為慢速跟讀 (0.7x)');
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfx-toggle-btn').textContent = sfxEnabled ? '🔔' : '🔕';
+      showToast(sfxEnabled ? '🔔 已開啟答題音效' : '🔕 已靜音答題音效');
+    }
+
+    function playSoundEffect(type) {
+      if (!sfxEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, ctx.currentTime);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+          osc.start(ctx.currentTime);
+          osc.stop(ctx.currentTime + 0.08);
+        } else if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+          osc.frequency.setValueAtTime(1046.5, ctx.currentTime + 0.3);
+          gain.gain.setValueAtTime(0.16, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+          osc.start(ctx.currentTime);
+          osc.stop(ctx.currentTime + 0.55);
+        } else if (type === 'error') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, ctx.currentTime);
+          osc.frequency.setValueAtTime(185, ctx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+          osc.start(ctx.currentTime);
+          osc.stop(ctx.currentTime + 0.32);
+        }
+      } catch (e) {}
+    }
+
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+      }, 2400);
+    }
+
+    /**
+     * 5. NAVIGATION TABS
+     */
+    function switchTab(tabName) {
+      ['spelling', 'sentence', 'vocab', 'sentences-list'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          btn.className = 'nav-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition bg-sky-600 text-white shadow-md shadow-sky-200';
+        } else {
+          btn.className = 'nav-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+
+      if (tabName === 'spelling') renderSpellingQuestion();
+      if (tabName === 'sentence') renderSentenceQuestion();
+      if (tabName === 'vocab') renderVocabOverview();
+      if (tabName === 'sentences-list') renderSentencesList();
+    }
+
+    /**
+     * 6. TAB 1: SPELLING PRACTICE (✍️ 拼單字練習)
+     */
+    function initSpellingDeck() {
+      const deckType = document.getElementById('sp-deck-select').value;
+      if (deckType === 'all') {
+        spDeck = [...VOCAB_DATA];
+      } else if (deckType === '3' || deckType === '4' || deckType === '5') {
+        spDeck = VOCAB_DATA.filter(w => w.len === Number(deckType));
+      } else if (deckType === 'wrong') {
+        spDeck = VOCAB_DATA.filter(w => wrongWords.has(w.word));
+      }
+      spIdx = 0;
+      renderSpellingQuestion();
+    }
+
+    function setSpellingMode(mode) {
+      spMode = mode;
+      document.getElementById('sp-mode-blocks-btn').className = mode === 'blocks'
+        ? 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-indigo-700 shadow-sm transition'
+        : 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-800 transition';
+      document.getElementById('sp-mode-type-btn').className = mode === 'type'
+        ? 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-indigo-700 shadow-sm transition'
+        : 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-800 transition';
+
+      document.getElementById('sp-distractor-wrap').classList.toggle('hidden', mode !== 'blocks');
+      document.getElementById('sp-area-blocks').classList.toggle('hidden', mode !== 'blocks');
+      document.getElementById('sp-area-type').classList.toggle('hidden', mode !== 'type');
+
+      renderSpellingQuestion();
+    }
+
+    function setDistractorMode(useDist) {
+      spUseDistractors = useDist;
+      document.getElementById('sp-dist-off').className = !useDist
+        ? 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200 transition'
+        : 'px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+      document.getElementById('sp-dist-on').className = useDist
+        ? 'px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-200 transition'
+        : 'px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+      renderSpellingQuestion();
+    }
+
+    function renderSpellingQuestion() {
+      const emptyWrong = document.getElementById('sp-empty-wrong');
+      const card = document.getElementById('sp-card');
+
+      if (spDeck.length === 0) {
+        emptyWrong.classList.remove('hidden');
+        card.classList.add('hidden');
+        document.getElementById('sp-progress-label').textContent = '0 / 0';
+        return;
+      }
+
+      emptyWrong.classList.add('hidden');
+      card.classList.remove('hidden');
+      spAnsweredCorrectly = false;
+
+      const current = spDeck[spIdx];
+      document.getElementById('sp-progress-label').textContent = `${spIdx + 1} / ${spDeck.length}`;
+      document.getElementById('sp-word-len-badge').textContent = `${current.len} 個字母`;
+      document.getElementById('sp-word-pos-badge').textContent = current.pos;
+      document.getElementById('sp-zh-prompt').textContent = current.zh;
+      document.getElementById('sp-mastered-tag').classList.toggle('hidden', !spelledWords.has(current.word));
+
+      const fb = document.getElementById('sp-feedback');
+      fb.classList.add('hidden');
+      document.getElementById('sp-check-btn').classList.remove('hidden');
+
+      // Setup Mode A (Blocks)
+      spSlots = new Array(current.word.length).fill(null);
+      let letters = current.word.split('');
+      if (spUseDistractors) {
+        const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+        for (let k = 0; k < 2; k++) {
+          const randChar = alphabet[Math.floor(Math.random() * alphabet.length)];
+          letters.push(randChar);
+        }
+      }
+      spTiles = letters
+        .map((char, idx) => ({ id: idx, char, used: false }))
+        .sort(() => Math.random() - 0.5);
+
+      renderSpellingBlocks();
+
+      // Setup Mode B (Keyboard Typing)
+      const typeInput = document.getElementById('sp-type-input');
+      typeInput.value = '';
+      typeInput.disabled = false;
+      typeInput.className = 'w-full text-center text-3xl sm:text-4xl font-black tracking-[0.2em] py-3.5 px-4 rounded-2xl bg-slate-50 border-2 border-sky-300 focus:border-indigo-500 focus:bg-white outline-none text-slate-800';
+      if (spMode === 'type') {
+        setTimeout(() => typeInput.focus(), 80);
+      }
+
+      speakText(current.word);
+    }
+
+    function speakSpellingTarget(rate) {
+      if (spDeck.length === 0) return;
+      const word = spDeck[spIdx].word;
+      if (rate < 1.0) {
+        const spelledOut = word.split('').join(' ... ') + ' ... ' + word;
+        speakText(spelledOut, 0.75);
+      } else {
+        speakText(word, 1.0);
+      }
+    }
+
+    function renderSpellingBlocks() {
+      const slotsContainer = document.getElementById('sp-slots-container');
+      const poolContainer = document.getElementById('sp-tiles-pool');
+
+      // Render Target Slots (Standard size, NO numbers at bottom)
+      slotsContainer.innerHTML = spSlots.map((slot, sIdx) => {
+        if (slot) {
+          return `
+            <button onclick="removeLetterFromSlot(${sIdx})"
+              ondragover="event.preventDefault()"
+              ondrop="handleLetterDropOnSlot(event, ${sIdx})"
+              class="w-12 h-14 sm:w-14 sm:h-16 rounded-2xl font-black text-2xl sm:text-3xl flex items-center justify-center shadow-md transition animate-pop ${slot.locked ? 'bg-amber-400 text-amber-950 border-2 border-amber-500 cursor-default' : 'bg-sky-600 text-white border-2 border-sky-700 hover:bg-sky-700'}">
+              ${slot.char}
+            </button>
+          `;
+        } else {
+          return `
+            <div ondragover="event.preventDefault(); this.classList.add('border-sky-500', 'bg-sky-100')"
+              ondragleave="this.classList.remove('border-sky-500', 'bg-sky-100')"
+              ondrop="this.classList.remove('border-sky-500', 'bg-sky-100'); handleLetterDropOnSlot(event, ${sIdx})"
+              class="w-12 h-14 sm:w-14 sm:h-16 rounded-2xl border-2 border-dashed border-slate-300 bg-white flex items-center justify-center transition">
+            </div>
+          `;
+        }
+      }).join('');
+
+      // Render Available Letter Tiles (Standard size)
+      poolContainer.innerHTML = spTiles.map(tile => `
+        <button onclick="clickLetterTile(${tile.id})"
+          draggable="${!tile.used}"
+          ondragstart="event.dataTransfer.setData('text/plain', '${tile.id}')"
+          ${tile.used ? 'disabled' : ''}
+          class="w-12 h-13 sm:w-14 sm:h-15 py-2.5 rounded-2xl font-black text-2xl sm:text-3xl flex items-center justify-center border-2 transition ${tile.used ? 'bg-slate-100 text-slate-300 border-slate-100 cursor-default' : 'bg-white text-slate-800 border-indigo-200 hover:border-indigo-500 hover:bg-indigo-50 shadow-sm active:scale-90 cursor-grab'}">
+          ${tile.char}
+        </button>
+      `).join('');
+    }
+
+    function clickLetterTile(tileId) {
+      if (spAnsweredCorrectly) return;
+      const tile = spTiles.find(t => t.id === tileId);
+      if (!tile || tile.used) return;
+      const emptySlotIdx = spSlots.findIndex(s => s === null);
+      if (emptySlotIdx === -1) return;
+
+      tile.used = true;
+      spSlots[emptySlotIdx] = { tileId: tile.id, char: tile.char, locked: false };
+      playSoundEffect('pop');
+      renderSpellingBlocks();
+
+      if (spSlots.every(s => s !== null)) {
+        checkSpellingAnswer();
+      }
+    }
+
+    function handleLetterDropOnSlot(event, slotIdx) {
+      event.preventDefault();
+      if (spAnsweredCorrectly) return;
+      const tileId = Number(event.dataTransfer.getData('text/plain'));
+      const tile = spTiles.find(t => t.id === tileId);
+      if (!tile || tile.used) return;
+      if (spSlots[slotIdx] && spSlots[slotIdx].locked) return;
+
+      if (spSlots[slotIdx]) {
+        const oldTile = spTiles.find(t => t.id === spSlots[slotIdx].tileId);
+        if (oldTile) oldTile.used = false;
+      }
+
+      tile.used = true;
+      spSlots[slotIdx] = { tileId: tile.id, char: tile.char, locked: false };
+      playSoundEffect('pop');
+      renderSpellingBlocks();
+
+      if (spSlots.every(s => s !== null)) {
+        checkSpellingAnswer();
+      }
+    }
+
+    function removeLetterFromSlot(slotIdx) {
+      if (spAnsweredCorrectly) return;
+      const slot = spSlots[slotIdx];
+      if (!slot || slot.locked) return;
+      const tile = spTiles.find(t => t.id === slot.tileId);
+      if (tile) tile.used = false;
+      spSlots[slotIdx] = null;
+      playSoundEffect('pop');
+      document.getElementById('sp-feedback').classList.add('hidden');
+      renderSpellingBlocks();
+    }
+
+    function resetCurrentSpellingAttempt() {
+      if (spMode === 'blocks') {
+        spSlots.forEach((slot, idx) => {
+          if (slot && !slot.locked) {
+            const tile = spTiles.find(t => t.id === slot.tileId);
+            if (tile) tile.used = false;
+            spSlots[idx] = null;
+          }
+        });
+        renderSpellingBlocks();
+      } else {
+        const input = document.getElementById('sp-type-input');
+        input.value = '';
+        input.disabled = false;
+        input.focus();
+      }
+      document.getElementById('sp-feedback').classList.add('hidden');
+    }
+
+    function giveSpellingHint() {
+      if (spDeck.length === 0 || spAnsweredCorrectly) return;
+      const targetWord = spDeck[spIdx].word;
+
+      if (spMode === 'blocks') {
+        let targetSlotIdx = spSlots.findIndex((s, i) => !s || s.char !== targetWord[i]);
+        if (targetSlotIdx === -1) return;
+
+        const neededChar = targetWord[targetSlotIdx];
+
+        if (spSlots[targetSlotIdx]) {
+          const wrongTile = spTiles.find(t => t.id === spSlots[targetSlotIdx].tileId);
+          if (wrongTile) wrongTile.used = false;
+        }
+
+        let matchingTile = spTiles.find(t => !t.used && t.char === neededChar);
+        if (!matchingTile) {
+          const donorSlotIdx = spSlots.findIndex((s, idx) => s && !s.locked && idx !== targetSlotIdx && s.char === neededChar);
+          if (donorSlotIdx !== -1) {
+            matchingTile = spTiles.find(t => t.id === spSlots[donorSlotIdx].tileId);
+            spSlots[donorSlotIdx] = null;
+          }
+        }
+
+        if (matchingTile) {
+          matchingTile.used = true;
+          spSlots[targetSlotIdx] = { tileId: matchingTile.id, char: neededChar, locked: true };
+          playSoundEffect('pop');
+          renderSpellingBlocks();
+          if (spSlots.every(s => s !== null)) {
+            checkSpellingAnswer();
+          }
+        }
+      } else {
+        const input = document.getElementById('sp-type-input');
+        const cur = input.value.trim().toLowerCase();
+        let nextLen = 1;
+        for (let i = 0; i < targetWord.length; i++) {
+          if (cur[i] !== targetWord[i]) {
+            nextLen = i + 1;
+            break;
+          }
+          nextLen = i + 2;
+        }
+        input.value = targetWord.slice(0, Math.min(nextLen, targetWord.length));
+        input.focus();
+        playSoundEffect('pop');
+      }
+    }
+
+    function checkSpellingAnswer() {
+      if (spDeck.length === 0) return;
+      const current = spDeck[spIdx];
+      let attempt = '';
+
+      if (spMode === 'blocks') {
+        if (spSlots.some(s => s === null)) {
+          showToast('⚠️ 還有空格還沒填滿喔！', '⚠️');
+          return;
+        }
+        attempt = spSlots.map(s => s.char).join('').toLowerCase();
+      } else {
+        attempt = document.getElementById('sp-type-input').value.trim().toLowerCase();
+        if (!attempt) {
+          showToast('✍️ 請先輸入英文單字！', '✍️');
+          return;
+        }
+      }
+
+      const fb = document.getElementById('sp-feedback');
+      fb.classList.remove('hidden');
+
+      if (attempt === current.word.toLowerCase()) {
+        if (!spAnsweredCorrectly) {
+          spSessionScore++;
+          document.getElementById('sp-session-score').textContent = spSessionScore;
+        }
+        spAnsweredCorrectly = true;
+        spelledWords.add(current.word);
+        wrongWords.delete(current.word);
+        saveLocalState();
+
+        playSoundEffect('success');
+        speakText(current.word);
+        document.getElementById('sp-mastered-tag').classList.remove('hidden');
+        document.getElementById('sp-check-btn').classList.add('hidden');
+
+        if (spMode === 'type') {
+          const inp = document.getElementById('sp-type-input');
+          inp.disabled = true;
+          inp.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+        }
+
+        fb.className = 'rounded-2xl p-4 text-center space-y-1 bg-emerald-100 text-emerald-900 border-2 border-emerald-300 animate-pop';
+        fb.innerHTML = `<div class="text-lg font-black">🎉 太厲害了！完全拼對：${current.word}</div><div class="text-xs font-bold text-emerald-700">點擊「下一題」繼續挑戰吧！</div>`;
+      } else {
+        wrongWords.add(current.word);
+        saveLocalState();
+        playSoundEffect('error');
+
+        fb.className = 'rounded-2xl p-4 text-center space-y-1 bg-rose-100 text-rose-900 border-2 border-rose-300 animate-shake';
+        fb.innerHTML = `
+          <div class="text-base font-black">❌ 差一點點喔！你拼成「${attempt}」</div>
+          <div class="text-sm font-extrabold text-rose-700">正確拼法是：<span class="underline text-lg tracking-wider">${current.word}</span>（已自動加入錯題加強）</div>
+        `;
+      }
+    }
+
+    function nextSpellingWord() {
+      if (spDeck.length === 0) return;
+      spIdx = (spIdx + 1) % spDeck.length;
+      renderSpellingQuestion();
+    }
+
+    function prevSpellingWord() {
+      if (spDeck.length === 0) return;
+      spIdx = (spIdx - 1 + spDeck.length) % spDeck.length;
+      renderSpellingQuestion();
+    }
+
+    // Build On-Screen Virtual QWERTY Keyboard (Standard size)
+    function buildVirtualKeyboard() {
+      const rows = [
+        ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+        ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
+        ['z', 'x', 'c', 'v', 'b', 'n', 'm', '⌫']
+      ];
+      const kb = document.getElementById('sp-virtual-keyboard');
+      kb.innerHTML = rows.map(row => `
+        <div class="flex justify-center gap-1 sm:gap-1.5">
+          ${row.map(key => `
+            <button type="button" onclick="handleVirtualKey('${key}')" class="${key === '⌫' ? 'px-3 sm:px-4 bg-rose-100 text-rose-700 border-rose-200' : 'flex-1 max-w-[44px] bg-white text-slate-800 border-slate-300 hover:bg-sky-50'} h-11 sm:h-12 rounded-xl border-b-2 font-black text-base sm:text-lg shadow-sm active:translate-y-0.5 transition">
+              ${key}
+            </button>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function handleVirtualKey(key) {
+      const input = document.getElementById('sp-type-input');
+      if (input.disabled) return;
+      playSoundEffect('pop');
+      if (key === '⌫') {
+        input.value = input.value.slice(0, -1);
+      } else {
+        input.value += key;
+      }
+      input.focus();
+    }
+
+    document.getElementById('sp-type-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        if (spAnsweredCorrectly) nextSpellingWord();
+        else checkSpellingAnswer();
+      }
+    });
+
+    /**
+     * 7. TAB 2: DRAG & DROP SENTENCE BUILDER (🧩 拖拉組句型)
+     */
+    const TILE_COLORS = [
+      'bg-sky-500 border-sky-700 text-white',
+      'bg-indigo-500 border-indigo-700 text-white',
+      'bg-amber-400 border-amber-600 text-slate-900',
+      'bg-emerald-500 border-emerald-700 text-white',
+      'bg-purple-500 border-purple-700 text-white',
+      'bg-rose-500 border-rose-700 text-white'
+    ];
+
+    function renderSentencePills() {
+      const container = document.getElementById('sent-level-pills');
+      container.innerHTML = SENTENCES_DATA.map((s, idx) => {
+        const isCurrent = idx === sentIdx;
+        const isCleared = clearedSentences.has(s.id);
+        let cls = 'px-3.5 py-1.5 rounded-xl text-xs font-black shrink-0 border-2 transition ';
+        if (isCurrent) {
+          cls += 'bg-indigo-600 text-white border-indigo-600 shadow-sm';
+        } else if (isCleared) {
+          cls += 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100';
+        } else {
+          cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        }
+        return `<button onclick="selectSentenceLevel(${idx})" class="${cls}">第 ${s.id} 題 ${isCleared ? '⭐' : ''}</button>`;
+      }).join('');
+    }
+
+    function selectSentenceLevel(idx) {
+      sentIdx = idx;
+      renderSentenceQuestion();
+    }
+
+    function shuffleSentenceOrder() {
+      let next = Math.floor(Math.random() * SENTENCES_DATA.length);
+      if (next === sentIdx && SENTENCES_DATA.length > 1) {
+        next = (sentIdx + 1) % SENTENCES_DATA.length;
+      }
+      sentIdx = next;
+      renderSentenceQuestion();
+      showToast('🔀 已隨機切換一題句型！');
+    }
+
+    function renderSentenceQuestion() {
+      renderSentencePills();
+      const item = SENTENCES_DATA[sentIdx];
+      document.getElementById('sent-q-badge').textContent = `第 ${item.id} / ${SENTENCES_DATA.length} 題`;
+      document.getElementById('sent-zh-prompt').textContent = item.zh;
+
+      sentAnswerTiles = [];
+      sentPoolTiles = item.tokens.map((text, i) => ({
+        id: `tok-${item.id}-${i}`,
+        text,
+        colorClass: TILE_COLORS[i % TILE_COLORS.length],
+        status: 'normal'
+      }));
+
+      do {
+        for (let i = sentPoolTiles.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [sentPoolTiles[i], sentPoolTiles[j]] = [sentPoolTiles[j], sentPoolTiles[i]];
+        }
+      } while (sentPoolTiles.map(t => t.text).join(' ') === item.tokens.join(' ') && sentPoolTiles.length > 1);
+
+      document.getElementById('sent-feedback').classList.add('hidden');
+      document.getElementById('sent-check-btn').classList.remove('hidden');
+      document.getElementById('sent-next-btn').classList.add('hidden');
+
+      renderSentenceZones();
+      speakText(item.en);
+    }
+
+    function resetCurrentSentence() {
+      renderSentenceQuestion();
+    }
+
+    function speakSentencePrompt(rate) {
+      speakText(SENTENCES_DATA[sentIdx].en, rate);
+    }
+
+    function renderSentenceZones() {
+      const answerZone = document.getElementById('sent-answer-zone');
+      const poolZone = document.getElementById('sent-pool-zone');
+      document.getElementById('sent-slot-counter').textContent = `已放 ${sentAnswerTiles.length} / ${SENTENCES_DATA[sentIdx].tokens.length} 個積木`;
+
+      if (sentAnswerTiles.length === 0) {
+        answerZone.innerHTML = `
+          <span id="sent-placeholder" class="w-full text-center text-sm sm:text-base font-extrabold text-sky-400 pointer-events-none">
+            👆 用滑鼠或手指把下方的彩色單字積木拖拉進來！
+          </span>
+        `;
+      } else {
+        answerZone.innerHTML = sentAnswerTiles.map((tile, idx) => {
+          let stateStyle = tile.colorClass;
+          if (tile.status === 'correct') stateStyle = 'bg-emerald-500 border-emerald-700 text-white';
+          if (tile.status === 'wrong') stateStyle = 'bg-rose-500 border-rose-700 text-white animate-shake';
+
+          return `
+            <div data-tile-id="${tile.id}" data-origin="answer" data-index="${idx}"
+              onclick="handleSentenceTileClick('${tile.id}', 'answer')"
+              class="drag-tile sent-tile px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl border-b-4 font-black text-lg sm:text-xl shadow-md select-none ${stateStyle}">
+              ${tile.text}
+            </div>
+          `;
+        }).join('');
+      }
+
+      poolZone.innerHTML = sentPoolTiles.map((tile, idx) => `
+        <div data-tile-id="${tile.id}" data-origin="pool" data-index="${idx}"
+          onclick="handleSentenceTileClick('${tile.id}', 'pool')"
+          class="drag-tile sent-tile px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl border-b-4 font-black text-lg sm:text-xl shadow-md select-none ${tile.colorClass}">
+          ${tile.text}
+        </div>
+      `).join('');
+
+      attachUniversalDragHandlers();
+    }
+
+    function handleSentenceTileClick(tileId, origin) {
+      if (window._wasDragging) return;
+      sentAnswerTiles.forEach(t => t.status = 'normal');
+      document.getElementById('sent-feedback').classList.add('hidden');
+
+      if (origin === 'pool') {
+        const idx = sentPoolTiles.findIndex(t => t.id === tileId);
+        if (idx !== -1) {
+          const [tile] = sentPoolTiles.splice(idx, 1);
+          sentAnswerTiles.push(tile);
+          playSoundEffect('pop');
+          speakText(tile.text.replace(/[.,?!]/g, ''));
+        }
+      } else {
+        const idx = sentAnswerTiles.findIndex(t => t.id === tileId);
+        if (idx !== -1) {
+          const [tile] = sentAnswerTiles.splice(idx, 1);
+          sentPoolTiles.push(tile);
+          playSoundEffect('pop');
+        }
+      }
+      renderSentenceZones();
+    }
+
+    function attachUniversalDragHandlers() {
+      const tiles = document.querySelectorAll('.sent-tile');
+      tiles.forEach(tileEl => {
+        tileEl.addEventListener('pointerdown', onTilePointerDown);
+      });
+    }
+
+    function onTilePointerDown(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+      const tileEl = e.currentTarget;
+      const tileId = tileEl.getAttribute('data-tile-id');
+      const origin = tileEl.getAttribute('data-origin');
+      const startX = e.clientX;
+      const startY = e.clientY;
+      let isDragging = false;
+      let ghostEl = null;
+
+      const answerZone = document.getElementById('sent-answer-zone');
+      const poolZone = document.getElementById('sent-pool-zone');
+
+      function onPointerMove(moveEvent) {
+        const dx = moveEvent.clientX - startX;
+        const dy = moveEvent.clientY - startY;
+
+        if (!isDragging && Math.hypot(dx, dy) > 6) {
+          isDragging = true;
+          window._wasDragging = true;
+          tileEl.classList.add('dragging-source');
+
+          ghostEl = tileEl.cloneNode(true);
+          ghostEl.id = 'touch-ghost';
+          ghostEl.classList.remove('dragging-source');
+          ghostEl.style.width = `${tileEl.offsetWidth}px`;
+          document.body.appendChild(ghostEl);
+        }
+
+        if (isDragging && ghostEl) {
+          ghostEl.style.left = `${moveEvent.clientX}px`;
+          ghostEl.style.top = `${moveEvent.clientY}px`;
+
+          const ansRect = answerZone.getBoundingClientRect();
+          const poolRect = poolZone.getBoundingClientRect();
+
+          const inAns = moveEvent.clientX >= ansRect.left && moveEvent.clientX <= ansRect.right &&
+                        moveEvent.clientY >= ansRect.top && moveEvent.clientY <= ansRect.bottom;
+          const inPool = moveEvent.clientX >= poolRect.left && moveEvent.clientX <= poolRect.right &&
+                         moveEvent.clientY >= poolRect.top && moveEvent.clientY <= poolRect.bottom;
+
+          answerZone.classList.toggle('drop-zone-active', inAns);
+          poolZone.classList.toggle('drop-zone-active', inPool);
+        }
+      }
+
+      function onPointerUp(upEvent) {
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerUp);
+
+        answerZone.classList.remove('drop-zone-active');
+        poolZone.classList.remove('drop-zone-active');
+        tileEl.classList.remove('dragging-source');
+
+        if (ghostEl) {
+          ghostEl.remove();
+          ghostEl = null;
+        }
+
+        if (!isDragging) {
+          window._wasDragging = false;
+          return;
+        }
+
+        const ansRect = answerZone.getBoundingClientRect();
+        const poolRect = poolZone.getBoundingClientRect();
+        const dropX = upEvent.clientX;
+        const dropY = upEvent.clientY;
+
+        const inAns = dropX >= ansRect.left - 20 && dropX <= ansRect.right + 20 &&
+                      dropY >= ansRect.top - 25 && dropY <= ansRect.bottom + 25;
+        const inPool = dropX >= poolRect.left - 20 && dropX <= poolRect.right + 20 &&
+                       dropY >= poolRect.top - 25 && dropY <= poolRect.bottom + 25;
+
+        let draggedObj = null;
+        if (origin === 'pool') {
+          const i = sentPoolTiles.findIndex(t => t.id === tileId);
+          if (i !== -1) [draggedObj] = sentPoolTiles.splice(i, 1);
+        } else {
+          const i = sentAnswerTiles.findIndex(t => t.id === tileId);
+          if (i !== -1) [draggedObj] = sentAnswerTiles.splice(i, 1);
+        }
+
+        if (draggedObj) {
+          sentAnswerTiles.forEach(t => t.status = 'normal');
+          document.getElementById('sent-feedback').classList.add('hidden');
+
+          if (inAns) {
+            const existingEls = [...answerZone.querySelectorAll('.sent-tile:not(.dragging-source)')];
+            let insertAt = sentAnswerTiles.length;
+
+            for (let idx = 0; idx < existingEls.length; idx++) {
+              const rect = existingEls[idx].getBoundingClientRect();
+              const centerX = rect.left + rect.width / 2;
+              if (dropY < rect.top) {
+                insertAt = idx;
+                break;
+              }
+              if (dropY <= rect.bottom && dropX < centerX) {
+                insertAt = idx;
+                break;
+              }
+            }
+            sentAnswerTiles.splice(insertAt, 0, draggedObj);
+            playSoundEffect('pop');
+            speakText(draggedObj.text.replace(/[.,?!]/g, ''));
+          } else if (inPool) {
+            sentPoolTiles.push(draggedObj);
+            playSoundEffect('pop');
+          } else {
+            if (origin === 'pool') sentPoolTiles.push(draggedObj);
+            else sentAnswerTiles.push(draggedObj);
+          }
+        }
+
+        renderSentenceZones();
+        setTimeout(() => { window._wasDragging = false; }, 50);
+      }
+
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerUp);
+    }
+
+    function checkSentenceAnswer() {
+      const targetTokens = SENTENCES_DATA[sentIdx].tokens;
+      if (sentAnswerTiles.length < targetTokens.length) {
+        showToast('⚠️ 還有單字積木沒放進組合區喔！', '⚠️');
+        return;
+      }
+
+      const fb = document.getElementById('sent-feedback');
+      fb.classList.remove('hidden');
+
+      let allMatch = true;
+      sentAnswerTiles.forEach((tile, idx) => {
+        if (tile.text === targetTokens[idx]) {
+          tile.status = 'correct';
+        } else {
+          tile.status = 'wrong';
+          allMatch = false;
+        }
+      });
+
+      renderSentenceZones();
+
+      if (allMatch) {
+        const item = SENTENCES_DATA[sentIdx];
+        clearedSentences.add(item.id);
+        saveLocalState();
+        renderSentencePills();
+
+        playSoundEffect('success');
+        speakText(item.en);
+
+        fb.className = 'rounded-2xl p-4 text-center font-extrabold text-sm sm:text-base bg-emerald-100 text-emerald-900 border-2 border-emerald-300 animate-pop';
+        fb.innerHTML = `🎉 太棒了！完全正確：<strong class="text-lg underline">${item.en}</strong>（${item.zh}）`;
+
+        document.getElementById('sent-check-btn').classList.add('hidden');
+        document.getElementById('sent-next-btn').classList.remove('hidden');
+
+        if (clearedSentences.size === SENTENCES_DATA.length) {
+          setTimeout(() => {
+            openCertificateModal();
+          }, 900);
+        }
+      } else {
+        playSoundEffect('error');
+        fb.className = 'rounded-2xl p-4 text-center font-extrabold text-sm sm:text-base bg-rose-100 text-rose-900 border-2 border-rose-300';
+        fb.innerHTML = `💡 紅色積木的位置不太對喔！請左右拖拉調整順序再檢查一次。`;
+      }
+    }
+
+    function nextSentenceQuestion() {
+      sentIdx = (sentIdx + 1) % SENTENCES_DATA.length;
+      renderSentenceQuestion();
+    }
+
+    /**
+     * 8. TAB 3: VOCABULARY OVERVIEW (📖 單字總覽)
+     */
+    function setVocabFilter(cat) {
+      vocabFilter = cat;
+      document.querySelectorAll('.vf-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-vf') === cat;
+        if (btn.getAttribute('data-vf') === 'wrong') {
+          btn.className = isTarget
+            ? 'vf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-600 text-white shadow-sm transition'
+            : 'vf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition';
+        } else {
+          btn.className = isTarget
+            ? 'vf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-600 text-white shadow-sm transition'
+            : 'vf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        }
+      });
+      renderVocabOverview();
+    }
+
+    function jumpToSpellWord(word, event) {
+      if (event) event.stopPropagation();
+      document.getElementById('sp-deck-select').value = 'all';
+      spDeck = [...VOCAB_DATA];
+      const foundIdx = spDeck.findIndex(w => w.word === word);
+      spIdx = foundIdx >= 0 ? foundIdx : 0;
+      switchTab('spelling');
+    }
+
+    function renderVocabOverview() {
+      const grid = document.getElementById('vf-grid');
+      const hideZh = document.getElementById('vf-hide-zh').checked;
+      const query = document.getElementById('vf-search').value.trim().toLowerCase();
+      document.getElementById('vf-clear-btn').classList.toggle('hidden', query.length === 0);
+
+      const filtered = VOCAB_DATA.filter(item => {
+        if (vocabFilter === 'wrong' && !wrongWords.has(item.word)) return false;
+        if ((vocabFilter === '3' || vocabFilter === '4' || vocabFilter === '5') && item.len !== Number(vocabFilter)) return false;
+        if (query) {
+          return item.word.includes(query) || item.zh.includes(query);
+        }
+        return true;
+      });
+
+      document.getElementById('vf-count-label').textContent = `顯示 ${filtered.length} 個單字`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-slate-500 font-bold border border-slate-200">目前沒有符合條件的單字喔！</div>`;
+        return;
+      }
+
+      const lenColors = {
+        3: 'bg-sky-50 text-sky-700 border-sky-100',
+        4: 'bg-indigo-50 text-indigo-700 border-indigo-100',
+        5: 'bg-purple-50 text-purple-700 border-purple-100'
+      };
+
+      grid.innerHTML = filtered.map(item => {
+        const isSpelled = spelledWords.has(item.word);
+        return `
+          <div onclick="speakText('${item.word}')" class="bg-white rounded-2xl p-3.5 border-2 ${isSpelled ? 'border-emerald-300 bg-emerald-50/15' : 'border-slate-100 hover:border-sky-300'} shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between select-none active:scale-95">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${lenColors[item.len]}">${item.len} 字母</span>
+              <button onclick="jumpToSpellWord('${item.word}', event)" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 text-[11px] font-extrabold transition" title="練習拼這個字">
+                ✍️ 練習
+              </button>
+            </div>
+            <div class="text-center my-1.5">
+              <div class="text-2xl font-black text-slate-800 tracking-wide">${item.word}</div>
+              <div class="text-[11px] font-bold text-slate-400 mt-0.5">${item.pos}</div>
+            </div>
+            <div class="mt-1.5 pt-2 border-t border-slate-100 text-center">
+              ${hideZh
+                ? `<span class="text-xs font-bold text-slate-400">🔊 點擊聽發音</span>`
+                : `<span class="text-sm font-extrabold text-slate-700">${item.zh}</span>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 9. TAB 4: SENTENCES OVERVIEW (💬 句型總覽)
+     */
+    function jumpToSentence(idx, event) {
+      if (event) event.stopPropagation();
+      sentIdx = idx;
+      switchTab('sentence');
+    }
+
+    function renderSentencesList() {
+      const grid = document.getElementById('sl-grid');
+      const hideZh = document.getElementById('sl-hide-zh').checked;
+
+      grid.innerHTML = SENTENCES_DATA.map((s, idx) => `
+        <div onclick="speakText('${s.en.replace(/'/g, "\\'")}')" class="bg-white rounded-2xl p-4 sm:p-5 border-2 ${clearedSentences.has(s.id) ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-100 hover:border-sky-300'} shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3 active:scale-98">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-800 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">${s.id}</span>
+              <div>
+                <div class="text-lg sm:text-xl font-black text-slate-800">${s.en}</div>
+                <div class="text-sm font-bold text-slate-500 mt-0.5 ${hideZh ? 'blur-sm select-none' : ''}">${s.zh}</div>
+              </div>
+            </div>
+            <button onclick="jumpToSentence(${idx}, event)" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs shrink-0 transition">
+              🧩 排句型
+            </button>
+          </div>
+          <div onclick="event.stopPropagation(); speakText('${s.replyEn.replace(/'/g, "\\'")}')" class="bg-slate-50 hover:bg-sky-50 rounded-xl px-3 py-2 border border-slate-100 flex items-center justify-between gap-2 transition">
+            <div>
+              <span class="text-[11px] font-extrabold text-sky-600">💬 自然回應：</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-700">${s.replyEn}</span>
+              <span class="text-xs text-slate-400 ml-1 ${hideZh ? 'blur-sm select-none' : ''}">(${s.replyZh})</span>
+            </div>
+            <span class="text-xs text-sky-500 font-bold">🔊</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * 10. COMPLETION CERTIFICATE MODAL
+     */
+    function openCertificateModal() {
+      document.getElementById('cert-sent-stat').textContent = `${clearedSentences.size} / ${SENTENCES_DATA.length} 句`;
+      document.getElementById('cert-word-stat').textContent = `${spelledWords.size} 個單字`;
+      const today = new Date();
+      document.getElementById('cert-today-date').textContent = `頒發日期：${today.getFullYear()}/${today.getMonth() + 1}/${today.getDate()}`;
+      document.getElementById('certificate-modal').classList.remove('hidden');
+    }
+
+    function closeCertificateModal() {
+      document.getElementById('certificate-modal').classList.add('hidden');
+    }
+
+    /**
+     * 11. INITIALIZATION ON WINDOW LOAD
+     */
+    window.onload = function () {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+      updateHeaderStats();
+      buildVirtualKeyboard();
+      initSpellingDeck();
+      renderSentenceQuestion();
+    };
+  </script>
+</body>
+</html>

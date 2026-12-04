@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>九九乘法練習 - 寶可夢進化版 V3.4</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=6z4C5-7rdV5UuZQlyN_4gxNXSEB3Tje3zVG7NS2qqwAZvY-ya9hpMqgKNbWMg1flyxDLLiFM3hxqj-ddhaY2uzA6rD4_ftRT_J_-WcwOKT04m7dyrNhirQb3gdN72OlKTgdluvNpoFGcIJU0znFwckcANtKAlEKIm5-wk7uN3z7JAApfspWEMYbueFgci9AG6u5BdcxDDvm0om6-SeXh0LaB3aRLhdEoRjCi-ZMf1fNhxO1TSMc3v3qIA3HqyGZslE-EKzn8B_IxybkvncH0PbTTgrF3ouPWGk9q7bdN9X-8n2mNACGjTvhu82kAtqX2IEcHzTqdLQE5SU1VXy4Ko3j9hwW78CWSDiaYy0-iO-8" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCbFpEY3dOREU0WlRRM09ETTJPR0UwTURBd05qWXhOMll3TkRrek9XUmlNakEzWmpVMk0yWTBNell5T1RZMFpqSVNDeElIRVBIUmtvaklEaGdCJmZpbGVuYW1lPTk5JUU0JUI5JTk4JUU2JUIzJTk1JUU4JUExJUE4X1YzLjQuaHRtbCZvcGk9MTAzMTM1MDUw"/><style>*{box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}html,body{margin:0;padding:0;width:100%;min-height:760px;overflow-x:hidden;background:transparent}body{padding:8px;display:flex;align-items:flex-start;justify-content:center}.game-container{width:100%;max-width:560px;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1px solid #e2e8f0;border-radius:20px;padding:14px 14px 16px;box-shadow:0 12px 32px rgba(15,23,42,0.12)}#errBanner{display:none;background:#fee2e2;color:#b91c1c;border:1px solid #f87171;border-radius:10px;padding:8px 10px;font-size:12px;margin-bottom:10px;word-break:break-all}.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}.tab-btn{-webkit-appearance:none;appearance:none;border-radius:999px;border:1px solid #e2e8f0;padding:9px 18px;font-size:14px;cursor:pointer;background:#fff;color:#0f172a;box-shadow:0 4px 10px rgba(15,23,42,0.05);transition:transform .1s ease,box-shadow .1s ease}.tab-btn.active{border-color:#0ea5e9;box-shadow:0 0 0 3px rgba(14,165,233,0.18);font-weight:700}.page{display:none}.page.active{display:block}h1{margin:4px 0 4px;font-size:22px;text-align:center;color:#0f172a}.subtitle{text-align:center;font-size:13px;color:#64748b;margin-bottom:8px}.starter-select{display:flex;gap:10px;margin-bottom:10px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:6px 4px;scroll-snap-type:x mandatory}.starter-select::-webkit-scrollbar{height:7px}.starter-select::-webkit-scrollbar-thumb{background:rgba(15,23,42,0.18);border-radius:999px}.starter-card{width:68px;height:68px;border-radius:16px;background:#fff;border:2px solid transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s ease,opacity .15s ease;position:relative;flex:0 0 auto;scroll-snap-align:start;overflow:hidden}.starter-card img{width:100%;height:100%;object-fit:contain}.starter-card.selected{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,0.3);opacity:1;transform:scale(1.05)}.starter-card.faded{opacity:0.35}.starter-card.disabled{opacity:0.18;cursor:not-allowed;filter:grayscale(35%)}.starter-card.disabled::after{content:"鎖";position:absolute;right:5px;bottom:5px;width:18px;height:18px;border-radius:999px;background:rgba(15,23,42,0.85);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}.pokemon-card{display:flex;align-items:center;gap:10px;background:#fff7ed;border-radius:14px;padding:8px 10px;margin-bottom:10px;border:1px solid #fed7aa}.pokemon-title{font-size:13px;font-weight:600;color:#9a3412;margin-bottom:2px}.pokemon-state{display:flex;align-items:center;gap:10px}.pokemon-img-wrap{width:155px;height:155px;border-radius:16px;background:#fee2e2;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}.pokemon-img-wrap img{width:100%;height:100%;object-fit:contain}.pokemon-img-wrap.evolving img{animation:evolve 0.45s ease-in-out}@keyframes evolve{0%{transform:scale(1);opacity:1}50%{transform:scale(0.4);opacity:0}100%{transform:scale(1);opacity:1}}.pokemon-text-main{font-size:16px;font-weight:700;color:#7c2d12}.pokemon-text-sub{font-size:12px;color:#9a3412;margin-top:4px;line-height:1.4}.settings-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:10px 12px;margin-bottom:10px}.settings-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap}.settings-label{font-size:13px;font-weight:700;color:#334155}.diff-hint{font-size:12px;font-weight:600;color:#0284c7;background:#e0f2fe;padding:3px 9px;border-radius:999px}.multiplier-pills{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-bottom:10px}@media (max-width:440px){.multiplier-pills{grid-template-columns:repeat(5,1fr)}}.mult-pill{-webkit-appearance:none;appearance:none;padding:8px 0;border-radius:12px;border:1.5px solid #cbd5e1;background-color:#ffffff;color:#334155;font-size:15px;font-weight:700;cursor:pointer;text-align:center;transition:all .12s ease;-webkit-tap-highlight-color:transparent}.mult-pill.active,.mult-pill.active:hover,.mult-pill.active:focus{background-color:#0284c7 !important;border-color:#0369a1 !important;color:#ffffff !important;box-shadow:0 4px 10px rgba(2,132,199,0.35)}.mult-pill.all-btn{background-color:#f1f5f9;border-color:#94a3b8;color:#0f172a;font-size:13px}.mult-pill.all-btn.active,.mult-pill.all-btn.active:hover,.mult-pill.all-btn.active:focus{background-color:#ea580c !important;border-color:#c2410c !important;color:#ffffff !important;box-shadow:0 4px 10px rgba(234,88,12,0.35)}.start-row{display:flex;justify-content:center}button{-webkit-appearance:none;appearance:none;border-radius:999px;border:none;padding:11px 28px;font-size:17px;font-weight:700;cursor:pointer;transition:transform .1s ease,box-shadow .1s ease}button:disabled{cursor:not-allowed;opacity:0.55;box-shadow:none !important;transform:none !important}.btn-primary{background:#0ea5e9;color:#fff;box-shadow:0 6px 14px rgba(14,165,233,0.4);width:100%;max-width:220px}.btn-secondary{background:#e2e8f0;color:#0f172a;padding:10px 20px;font-size:15px}.status-bar{display:flex;justify-content:space-between;align-items:center;margin:4px 4px 10px;font-size:13px;color:#475569;gap:10px;flex-wrap:wrap}.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:12px}.badge span{font-weight:600}.timer{font-variant-numeric:tabular-nums}.question-card{background:#f8fafc;border-radius:16px;padding:14px 14px 12px;margin-bottom:10px;min-height:88px;display:none;border:1px solid #e2e8f0}.question-card.active{display:block}.question-header{font-size:13px;color:#64748b;margin-bottom:4px}.question-text{font-size:26px;text-align:center;font-weight:800;color:#0f172a;margin-bottom:10px}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.option-btn{background:#fff;border-radius:14px;border:1px solid #e2e8f0;padding:13px 10px;font-size:18px;font-weight:700;color:#0f172a;box-shadow:0 4px 12px rgba(15,23,42,0.08);width:100%}.feedback{min-height:20px;font-size:13px;margin:6px 2px 0;font-weight:600}.feedback.correct{color:#16a34a}.feedback.wrong{color:#dc2626}.summary{display:none;margin-top:10px;border-top:1px dashed #e2e8f0;padding-top:10px}.summary-title{font-size:16px;font-weight:700;margin-bottom:4px;color:#0f172a}.summary-line{font-size:13px;color:#475569;margin-bottom:3px}.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 6px;border-radius:999px;background:#fef3c7;color:#92400e;margin-left:4px}.actions-row{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;flex-wrap:wrap}.collection-header{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px;gap:10px;flex-wrap:wrap}.collection-title{font-size:16px;font-weight:800;color:#0f172a}.collection-sub{font-size:12px;color:#64748b}.progress-wrap{background:#f1f5f9;border-radius:12px;padding:10px 12px;margin-bottom:12px;border:1px solid #e2e8f0}.progress-info{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#334155;margin-bottom:6px}.progress-bar-bg{width:100%;height:10px;background:#cbd5e1;border-radius:999px;overflow:hidden}.progress-bar-fill{height:100%;background:linear-gradient(90deg,#0ea5e9,#3b82f6);width:0%;transition:width 0.35s ease;border-radius:999px}.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.card{border:1px solid #e2e8f0;border-radius:16px;background:#fff;padding:10px;box-shadow:0 8px 20px rgba(15,23,42,0.06);display:flex;flex-direction:column;gap:6px;align-items:center;cursor:zoom-in}.card img{width:100%;height:90px;object-fit:contain}.card-name{font-size:12px;font-weight:700;color:#0f172a;text-align:center;line-height:1.2}.card-meta{font-size:11px;color:#64748b;text-align:center}.empty{margin-top:14px;padding:12px;border-radius:14px;background:#f8fafc;border:1px dashed #e2e8f0;color:#64748b;font-size:13px;text-align:center}#previewOverlay{position:fixed;inset:0;background:rgba(15,23,42,0.65);align-items:center;justify-content:center;padding:16px;z-index:9999;display:none}#previewOverlay.show{display:flex}#previewBox{width:min(420px,92vw);background:#fff;border-radius:20px;padding:14px 14px 12px;box-shadow:0 24px 60px rgba(0,0,0,0.35);position:relative}#previewClose{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;font-size:16px;padding:0}#previewImg{width:100%;height:280px;object-fit:contain;border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0}#previewName{margin-top:10px;font-weight:800;font-size:16px;color:#0f172a;text-align:center}#previewMeta{margin-top:4px;font-size:12px;color:#64748b;text-align:center}.version{text-align:right;font-size:11px;color:#94a3b8;margin-top:6px}</style>
+</head>
+<body>
+<div class="game-container">
+<div id="errBanner"></div>
+<div class="tabs"><button id="tabGame" class="tab-btn active">遊戲</button><button id="tabCollection" class="tab-btn">收集</button></div>
+<div id="pageGame" class="page active"><h1>九九乘法練習</h1><div class="subtitle">選寶可夢（左右滑動）→ 勾選乘數 → 開始挑戰</div><div class="starter-select" id="starterSelect"></div><div class="pokemon-card"><div><div class="pokemon-title">寶可夢進化狀態</div><div class="pokemon-state"><div class="pokemon-img-wrap"><img id="pokemonImage" alt="" /></div><div><div class="pokemon-text-main" id="pokemonName"></div><div class="pokemon-text-sub" id="pokemonDesc"></div></div></div></div></div><div class="settings-box"><div class="settings-header"><span class="settings-label">選擇乘數（可複選）：</span><span class="diff-hint" id="difficultyHint">難度 Lv.1（已選 1 個）</span></div><div class="multiplier-pills" id="multiplierPills"><button type="button" class="mult-pill" data-val="2">2</button><button type="button" class="mult-pill active" data-val="3">3</button><button type="button" class="mult-pill" data-val="4">4</button><button type="button" class="mult-pill" data-val="5">5</button><button type="button" class="mult-pill" data-val="6">6</button><button type="button" class="mult-pill" data-val="7">7</button><button type="button" class="mult-pill" data-val="8">8</button><button type="button" class="mult-pill" data-val="9">9</button><button type="button" class="mult-pill all-btn" id="toggleAllBtn">全選</button></div><div class="start-row"><button id="startBtn" class="btn-primary">開始測驗</button></div></div><div class="status-bar"><div><span class="badge">題目：<span id="questionCount">0 / 9</span></span></div><div class="timer">時間：<span id="timeDisplay">0.0</span> 秒</div></div><div id="questionCard" class="question-card"><div class="question-header" id="questionHeader"></div><div class="question-text" id="questionText"></div><div class="options" id="optionsContainer"></div><div id="feedback" class="feedback"></div></div><div class="summary" id="summary"><div class="summary-title">測驗結果 <span id="summaryBadge" class="tag"></span></div><div class="summary-line">總題數：<span id="sumTotal"></span></div><div class="summary-line">答對題數：<span id="sumCorrect"></span></div><div class="summary-line">總花費時間：<span id="sumTime"></span> 秒（平均每題 <span id="sumAvgTime" style="font-weight:700; color:#0284c7;"></span> 秒）</div><div style="margin-top:8px;"><div class="summary-line" id="wrongInfo" style="margin-bottom:4px; font-weight:600;"></div><div id="noWrongMsg" class="summary-line" style="display:none; color:#16a34a;">太厲害了！全部答對 🎉</div></div><div class="actions-row"><button id="reviewBtn" class="btn-secondary" style="display:none;">錯題練習</button><button id="restartBtn" class="btn-secondary">重新開始</button></div></div><div class="version">版本：V3.4（Apps Script 專用純淨版）</div></div>
+<div id="pageCollection" class="page"><div class="collection-header"><div><div class="collection-title">卡片收集</div><div class="collection-sub">每次測驗最多拿 1 張（只記錄 Lv.3 以上）｜點卡片可放大</div></div><button id="clearCollectionBtn" class="btn-secondary" style="padding:8px 14px; font-size:13px;">清空收藏</button></div><div class="progress-wrap"><div class="progress-info"><span>總收集進度</span><span id="collectionProgressText">已收集 0 / 0 張 (0%)</span></div><div class="progress-bar-bg"><div id="collectionProgressFill" class="progress-bar-fill"></div></div></div><div id="collectionEmpty" class="empty" style="display:none;">目前還沒有收藏卡片～先去完成一次測驗並達到 Lv.3 以上吧！</div><div id="collectionGrid" class="collection-grid"></div></div>
+</div><div id="previewOverlay"><div id="previewBox"><button id="previewClose" aria-label="close">✕</button><img id="previewImg" alt="" /><div id="previewName"></div><div id="previewMeta"></div></div></div>
+<script>
+window.onerror=function(msg,src,line){
+var b=document.getElementById("errBanner");
+if(b){b.style.display="block";b.textContent="執行異常 (Line "+line+"): "+msg;}
+};
+var P="https://tw.portal-pokemon.com/images/pokedex/";
+var BALL="https://lh3.googleusercontent.com/pw/AP1GczNmWEj4toLfIfW9uvkX-aBeiIEokw0D7ONtfC_nFclgKzJzbRjhjRIuNXBHJTrjtTot1AYtt9CqpjnNJ6GPrhJTc6DjiXcdn4YDTOrUjxYqVJTgAG8SlVpkOuPL_u_hl3YX41N_DVaMBy2PY9h2JzP8tQ=w360-h360-s-no-gm";
+var D0="初始狀態，答題累積能量準備進化！";
+var D1="1階進化！平均 8～12 秒完成可維持此型態。";
+var D2="2階進化！平均 4～8 秒完成可收錄圖鑑！";
+var D3="超級進化！全對且平均 4 秒內完成，太神啦！";
+var B0="想辦法答對題目就有機會捕捉傳說寶可夢！";
+var B1="答對越多題就越有機會捕捉！";
+
+var CONFIG={TOTAL_QUESTIONS:9,AVG_TIME_LIMIT:{MEGA:4.0,STAGE2:8.0,STAGE1:12.0},DIFFICULTY_COUNT_THRESHOLD:{LV2_MIN:3,LV3_MIN:6},PLACEHOLDER_IMG:BALL};
+var memStore={};
+var safeStorage={
+getItem:function(k){try{return window.localStorage.getItem(k);}catch(e){return memStore[k]||null;}},
+setItem:function(k,v){memStore[k]=v;try{window.localStorage.setItem(k,v);}catch(e){}},
+removeItem:function(k){delete memStore[k];try{window.localStorage.removeItem(k);}catch(e){}}
+};
+
+var RAW_GROUPS=[
+["噴火龍",1,1,[["小火龍",D0,P+"d0ee81f16175c97770192fb691fdda8da1f4f349.png"],["火恐龍",D1,P+"285395ca77d82861fd30cea64567021a50c1169c.png"],["噴火龍",D2,P+"2050f1fd1283f473d7d048f8631712e7e003f802.png"],["超級噴火龍X",D3,P+"ca3db4aad5c85a525d9be86852b26db1db7a22c0.png"]]],
+["傑尼龜",1,1,[["傑尼龜",D0,P+"5794f0251b1180998d72d1f8568239620ff5279c.png"],["卡咪龜",D1,P+"a3bc17e6215031332462cc64e59b7922ddd14b91.png"],["水箭龜",D2,P+"2fe157db59153af8abd636ab03c7df6f28b08242.png"],["超級水箭龜",D3,P+"00186af714a048895ba8116e71b08671c3cfb8f5.png"]]],
+["妙蛙種子",1,1,[["妙蛙種子",D0,P+"cf47f9fac4ed3037ff2a8ea83204e32aff8fb5f3.png"],["妙蛙草",D1,P+"3245e4f8c04aa0619cb31884dbf123c6918b3700.png"],["妙蛙花",D2,P+"0186d64c5773c8d3d03cd05dc79574b2d2798d4f.png"],["超級妙蛙花",D3,P+"3bfcc4360c44f37815dc1e59f75818935cbfc41b.png"]]],
+["鬼斯",1,1,[["鬼斯",D0,P+"5c619391fb78cbe0d3646a9b76da07372a18580e.png"],["鬼斯通",D1,P+"b8bcfb490b9a54a7cfc607ac82f413f4e582cb56.png"],["耿鬼",D2,P+"47549471dc54feb8acd4b3de3a27ea8e9e9fd25c.png"],["超級耿鬼",D3,P+"933fa0ef096191382ab20f5d6597ac7f8fbe336a.png"]]],
+["幼基拉斯",1,1,[["幼基拉斯",D0,P+"9d882f56b195135b492a494c2136928aabd00395.png"],["沙基拉斯",D1,P+"c82e383cc71b7f58078692a9611c6134bbdbaca5.png"],["班基拉斯",D2,P+"9fbe8d7d76096b418aa495e0ceb6e284e612a081.png"],["超級班基拉斯",D3,P+"47593c73cdf2c006688384c736711a526f5ea267.png"]]],
+["拉魯拉絲",1,1,[["拉魯拉絲",D0,P+"f03985b3592de4c132f47ea359f8e700f86f1a3b.png"],["奇魯莉安",D1,P+"581324fb829bc344584a92e7443b759146fdeda0.png"],["沙奈朵",D2,P+"bc3d0b23c6c391470d9f4f37e7f8882a55a74da8.png"],["超級沙奈朵",D3,P+"7164df031601d573ddf9e32ed8340e1a6497b2ad.png"]]],
+["利歐路",1,1,[["利歐路",D0,P+"aae700aa7bb29fae4a30b77c495b0b66406d74d6.png"],["利歐路（波導覺醒）","波導覺醒中！平均 8～12 秒完成可維持此型態。",P+"aae700aa7bb29fae4a30b77c495b0b66406d74d6.png"],["路卡利歐",D2,P+"1e83fbcb00ab179cc89db5c53baea3e72d5942ad.png"],["超級路卡利歐",D3,P+"600318f01f6fb95bbdaaebfd21644d1caefd43a7.png"]]],
+["伊布家族",1,1,[["伊布","初始狀態，蘊含無限進化可能！",P+"1fab9d9b86c9071e3f10c14b7869e3ec338f1429.png"],["火伊布",D1,P+"c837f7f95ed1870458db055583e78c33152c556e.png"],["月亮伊布",D2,P+"7d3c898aeb5a230d279fdb610748e07dd2ba8a40.png"],["仙子伊布","終極進化！全對且平均 4 秒內完成，太神啦！",P+"80d8d4e084e235c529592acac6c91d53bbc3b621.png"]]],
+["可可多拉",1,1,[["可可多拉",D0,P+"ff57836104f21864d9c6b73460292e4ebbdd1950.png"],["可多拉",D1,P+"35cc921be4c5981676eaadfb35236eb59afe7160.png"],["波士可多拉",D2,P+"c83c6d2b5959dcaa2c83f8d55613b4cabd2d7361.png"],["超級波士可多拉",D3,P+"2fd918550c8824bdfe9fd6b7340f65df6f829b8e.png"]]],
+["鐵啞鈴",1,1,[["鐵啞鈴",D0,P+"874e1c98380ed5026b0938552f5cb60d2eab3743.png"],["金屬怪",D1,P+"6ac7e6e8ff9ac9fbcd55647f90973822caba43fd.png"],["巨金怪",D2,P+"7ed3b8018182fffad36c3b3534930170e5ed92a7.png"],["超級巨金怪",D3,P+"a751493a9a45de3c8a51f47965023c9581ffeb46.png"]]],
+["超夢X",2,3,[["寶貝球",B0,BALL],["寶貝球（晃動中）",B1,BALL],["超夢","捕捉成功！全對且平均 4 秒內可超級進化！",P+"ad7ffb53f984a6623c53f01cfbc06fc8565ecbd4.png"],["超級超夢Ｘ",D3,P+"dc96945bf5cb7f776f0272bf17ebf0d4593a5849.png"]]],
+["超夢Y",2,3,[["寶貝球",B0,BALL],["寶貝球（晃動中）",B1,BALL],["超夢","捕捉成功！全對且平均 4 秒內可超級進化！",P+"ad7ffb53f984a6623c53f01cfbc06fc8565ecbd4.png"],["超級超夢Ｙ",D3,P+"86a8f44da4fc7f15b98716ef69d6b794f15d15e7.png"]]],
+["快龍",2,1,[["迷你龍",D0,P+"27a6cc8fdc7abc93def1b061b582dac7a93430c1.png"],["哈克龍",D1,P+"f6ae3010972469372d493e3cc4a516c574df3974.png"],["快龍",D2,P+"ecdc5527d67488c92c242e34458844fe2afac525.png"],["超級快龍",D3,"https://www.pokemon.co.jp/ex/legends_z-a/assets/img/pokemon/250722_01/ill_01.webp"]]],
+["甲賀忍蛙",2,1,[["呱呱泡蛙",D0,P+"cd2282e3ecef2ea7889594f954f7f04865bc48e4.png"],["呱頭蛙",D1,P+"d30e6f3f6bf49eb279d644ee7aaaaee450f69d9d.png"],["甲賀忍蛙",D2,P+"13627ce66606dbdb41d6a11a0a48d3991a26858c.png"],["小智版甲賀忍蛙","羈絆進化！全對且平均 4 秒內完成，太神啦！","https://www.pokemon.co.jp/ex/legends_z-a/assets/img/pokemon/250912_03/ill_01.webp"]]],
+["暴飛龍",2,1,[["寶貝龍",D0,P+"34d420292325938434380d6f2f1abde7456cdaf5.png"],["甲殼龍",D1,P+"b4fc26ce33521e32f64d84494abaca94ad76b1b0.png"],["暴飛龍",D2,P+"1b6da69201f81f16752be61288bbb07575b71113.png"],["超級暴飛龍",D3,P+"6c13d203004ec50c69bdaa47512f924b097df4ef.png"]]],
+["露奈雅拉",3,3,[["科斯莫古",D0,P+"639792f18b3e75183a7d676dfb32507872bfd7fc.png"],["科斯莫姆","變成科斯莫姆了，再接再厲！",P+"6ce15c0f99f50c2df645c6cae1efde9591c044ca.png"],["露奈雅拉","超強的露奈雅拉！全對且平均 4 秒內可合體！",P+"565ab7b35666fe2234fa1b8865ce9e9727d7a23d.png"],["奈克洛茲瑪 拂曉之翼","終極合體！全對且平均 4 秒內完成，太神啦！",P+"ead1338c0e8df78124de5f0a9837ac72e2ec7170.png"]]],
+["索爾迦雷歐",3,3,[["科斯莫古",D0,P+"639792f18b3e75183a7d676dfb32507872bfd7fc.png"],["科斯莫姆","變成科斯莫姆了，再接再厲！",P+"6ce15c0f99f50c2df645c6cae1efde9591c044ca.png"],["索爾迦雷歐","超強的索爾迦雷歐！全對且平均 4 秒內可合體！",P+"3084f3f24323befd29db6ff3aa1eb147ffacf8b3.png"],["奈克洛茲瑪 黃昏之鬃","終極合體！全對且平均 4 秒內完成，太神啦！",P+"05bbd662d68b7a4925798a7593b8115a9abb8182.png"]]],
+["蒼響",3,3,[["寶貝球",B0,BALL],["寶貝球（晃動中）",B1,BALL],["蒼響（百戰勇者）","捕捉成功！全對且平均 4 秒內可覺醒劍之王！",P+"3355ad49c0f36bacaef1ee5cc324ee2f6017c45b.png"],["蒼響（劍之王）","型態覺醒！全對且平均 4 秒內完成，太神啦！",P+"27d413570e5a7411845df4dd7241b0cbe96eb5ea.png"]]],
+["藏瑪然特",3,3,[["寶貝球",B0,BALL],["寶貝球（晃動中）",B1,BALL],["藏瑪然特（百戰勇者）","捕捉成功！全對且平均 4 秒內可覺醒盾之王！",P+"1c3912b24104fef5d164c31ee60b498b74514ba8.png"],["藏瑪然特（盾之王）","型態覺醒！全對且平均 4 秒內完成，太神啦！",P+"68c3f2456f3b13102b06ec7e9415eb808da92d71.png"]]],
+["故勒頓",3,3,[["寶貝球",B0,BALL],["寶貝球（晃動中）",B1,BALL],["故勒頓（限制型態）","捕捉成功！全對且平均 4 秒內可解放完全型態！",P+"254d10cd369553f4fb491b891b467784ee2e26d9.png"],["故勒頓（完全型態）","完全覺醒！全對且平均 4 秒內完成，太神啦！","https://media.52poke.com/wiki/9/91/HOME_1007_s.png"]]],
+["密勒頓",3,3,[["寶貝球",B0,BALL],["寶貝球（晃動中）",B1,BALL],["密勒頓（限制型態）","捕捉成功！全對且平均 4 秒內可解放完全型態！",P+"601511f636d8684f66c50a13fa81bde92f591cf0.png"],["密勒頓（完全型態）","完全覺醒！全對且平均 4 秒內完成，太神啦！","https://s1.52poke.com/wiki/9/90/HOME_1008_s.png?20230601120531"]]],
+["閃電鳥",3,3,[["寶貝球",B0,BALL],["寶貝球（晃動中）",B1,BALL],["閃電鳥","捕捉成功！全對且平均 4 秒內可發現伽勒爾型態！",P+"427bb0b94b44ff442449cfba55dc6829df76891c.png"],["閃電鳥（伽勒爾的樣子）","地區型態！全對且平均 4 秒內完成，太神啦！",P+"c8ca1d916272be90a24dd4da66a27e3ae70d8fd5.png"]]]
+];
+
+var pokemonGroups={};
+for(var i=0;i<RAW_GROUPS.length;i++){
+var r=RAW_GROUPS[i],st=[];
+for(var j=0;j<r[3].length;j++){st.push({level:j+1,name:r[3][j][0],desc:r[3][j][1],img:r[3][j][2]});}
+pokemonGroups[r[0]]={minDifficulty:r[1],coverLevel:r[2],stages:st};
+}
+
+function resolveImgUrl(u){return(!u||u.indexOf("http")!==0)?CONFIG.PLACEHOLDER_IMG:u;}
+var COLLECTION_KEY="pokemonCollection_v4";
+function loadCollection(){try{var r=safeStorage.getItem(COLLECTION_KEY);if(!r)return{};var o=JSON.parse(r);return(o&&typeof o==="object")?o:{};}catch(e){return{};}}
+function saveCollection(c){safeStorage.setItem(COLLECTION_KEY,JSON.stringify(c));}
+function clearCollection(){safeStorage.removeItem(COLLECTION_KEY);}
+function getTotalCollectibleCount(){
+var s={},c=0,keys=Object.keys(pokemonGroups);
+for(var i=0;i<keys.length;i++){
+var st=pokemonGroups[keys[i]].stages||[];
+for(var j=2;j<st.length;j++){var k=keys[i]+"::"+st[j].name;if(!s[k]){s[k]=1;c++;}}
+}
+return c;
+}
+function upsertCollectedCard(g,stage){
+var col=loadCollection();if(!col[g])col[g]={};
+var name=stage.name,img=resolveImgUrl(stage.img),lv=stage.level||0;
+if(!name)return;
+if(!col[g][name]||lv>col[g][name].level){col[g][name]={level:lv,img:img};saveCollection(col);}
+}
+function addFinalRewardToCollection(g,idx){
+if(idx<2||!pokemonGroups[g])return;
+var st=pokemonGroups[g].stages[idx];if(st)upsertCollectedCard(g,st);
+}
+
+var tabGame=document.getElementById("tabGame"),tabCollection=document.getElementById("tabCollection");
+var pageGame=document.getElementById("pageGame"),pageCollection=document.getElementById("pageCollection");
+var starterSelectEl=document.getElementById("starterSelect"),multiplierPillsEl=document.getElementById("multiplierPills");
+var toggleAllBtn=document.getElementById("toggleAllBtn"),difficultyHintEl=document.getElementById("difficultyHint");
+var startBtn=document.getElementById("startBtn"),restartBtn=document.getElementById("restartBtn"),reviewBtn=document.getElementById("reviewBtn");
+var questionCard=document.getElementById("questionCard"),questionHeader=document.getElementById("questionHeader");
+var questionText=document.getElementById("questionText"),optionsContainer=document.getElementById("optionsContainer");
+var feedbackEl=document.getElementById("feedback"),questionCountEl=document.getElementById("questionCount"),timeDisplay=document.getElementById("timeDisplay");
+var summaryEl=document.getElementById("summary"),summaryBadge=document.getElementById("summaryBadge");
+var sumTotalEl=document.getElementById("sumTotal"),sumCorrectEl=document.getElementById("sumCorrect");
+var sumTimeEl=document.getElementById("sumTime"),sumAvgTimeEl=document.getElementById("sumAvgTime");
+var wrongInfoEl=document.getElementById("wrongInfo"),noWrongMsg=document.getElementById("noWrongMsg");
+var pokemonImage=document.getElementById("pokemonImage"),pokemonName=document.getElementById("pokemonName"),pokemonDesc=document.getElementById("pokemonDesc");
+var pokemonImgWrap=document.querySelector(".pokemon-img-wrap");
+var collectionGrid=document.getElementById("collectionGrid"),collectionEmpty=document.getElementById("collectionEmpty"),clearCollectionBtn=document.getElementById("clearCollectionBtn");
+var collectionProgressText=document.getElementById("collectionProgressText"),collectionProgressFill=document.getElementById("collectionProgressFill");
+var previewOverlay=document.getElementById("previewOverlay"),previewClose=document.getElementById("previewClose");
+var previewImg=document.getElementById("previewImg"),previewName=document.getElementById("previewName"),previewMeta=document.getElementById("previewMeta");
+
+function openPreview(o){previewImg.src=resolveImgUrl(o.img);previewImg.alt=o.name||"";previewName.textContent=o.name||"";previewMeta.textContent=o.meta||"";previewOverlay.classList.add("show");}
+function closePreview(){previewOverlay.classList.remove("show");}
+previewClose.addEventListener("click",closePreview);
+previewOverlay.addEventListener("click",function(e){if(e.target===previewOverlay)closePreview();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closePreview();});
+
+function showPage(w){
+var isG=(w==="game");
+tabGame.classList.toggle("active",isG);tabCollection.classList.toggle("active",!isG);
+pageGame.classList.toggle("active",isG);pageCollection.classList.toggle("active",!isG);
+if(!isG)renderCollection();
+}
+tabGame.addEventListener("click",function(){showPage("game");});
+tabCollection.addEventListener("click",function(){showPage("collection");});
+
+function renderCollection(){
+var col=loadCollection();collectionGrid.innerHTML="";
+var cards=[],gs=Object.keys(col);
+for(var i=0;i<gs.length;i++){
+var g=gs[i],b=col[g]||{},ns=Object.keys(b);
+for(var j=0;j<ns.length;j++){cards.push({group:g,name:ns[j],level:b[ns[j]].level,img:b[ns[j]].img});}
+}
+var tot=getTotalCollectibleCount(),cnt=cards.length,pct=tot>0?Math.min(100,Math.round((cnt/tot)*100)):0;
+collectionProgressText.textContent="已收集 "+cnt+" / "+tot+" 張 ("+pct+"%)";
+collectionProgressFill.style.width=pct+"%";
+cards.sort(function(a,b){return a.group!==b.group?a.group.localeCompare(b.group,"zh-Hant"):a.level-b.level;});
+if(cards.length===0){collectionEmpty.style.display="block";return;}
+collectionEmpty.style.display="none";
+for(var k=0;k<cards.length;k++){
+var c=cards[k],div=document.createElement("div");
+div.className="card";div.dataset.img=c.img;div.dataset.name=c.name;div.dataset.meta=c.group+" · Lv."+c.level;
+var img=document.createElement("img");img.src=resolveImgUrl(c.img);img.alt=c.name;img.onerror=function(){this.src=CONFIG.PLACEHOLDER_IMG;};
+var ne=document.createElement("div");ne.className="card-name";ne.textContent=c.name;
+var me=document.createElement("div");me.className="card-meta";me.textContent=c.group+" · Lv."+c.level;
+div.appendChild(img);div.appendChild(ne);div.appendChild(me);collectionGrid.appendChild(div);
+}
+}
+collectionGrid.addEventListener("click",function(e){var c=e.target.closest(".card");if(c)openPreview({img:c.dataset.img,name:c.dataset.name,meta:c.dataset.meta});});
+clearCollectionBtn.addEventListener("click",function(){if(confirm("確定要清空所有已收集的寶可夢卡片嗎？")){clearCollection();renderCollection();}});
+
+var selectedMultipliers=[3],multiplierDeck=[],deckIndex=0;
+function hasMult(v){return selectedMultipliers.indexOf(v)!==-1;}
+function getCurrentDifficulty(){var c=selectedMultipliers.length;if(c>=CONFIG.DIFFICULTY_COUNT_THRESHOLD.LV3_MIN)return 3;if(c>=CONFIG.DIFFICULTY_COUNT_THRESHOLD.LV2_MIN)return 2;return 1;}
+function updateMultiplierUI(){
+var c=selectedMultipliers.length,diff=getCurrentDifficulty();
+var pills=multiplierPillsEl.querySelectorAll(".mult-pill[data-val]");
+for(var i=0;i<pills.length;i++){var v=parseInt(pills[i].dataset.val,10);pills[i].classList.toggle("active",hasMult(v));}
+var isAll=(c===8);toggleAllBtn.classList.toggle("active",isAll);toggleAllBtn.textContent=isAll?"清除":"全選";
+if(diff===1)difficultyHintEl.textContent="難度 Lv.1（已選 "+c+" 個，再選 "+(CONFIG.DIFFICULTY_COUNT_THRESHOLD.LV2_MIN-c)+" 個解鎖 Lv.2）";
+else if(diff===2)difficultyHintEl.textContent="難度 Lv.2（已選 "+c+" 個，再選 "+(CONFIG.DIFFICULTY_COUNT_THRESHOLD.LV3_MIN-c)+" 個解鎖傳說）";
+else difficultyHintEl.textContent="難度 Lv.3（已選 "+c+" 個，傳說寶可夢全解鎖！）";
+buildStarterSelectFromGroups();
+}
+function setMultiplierPillsDisabled(d){var bs=multiplierPillsEl.querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].disabled=d;}
+multiplierPillsEl.addEventListener("click",function(e){
+if(startBtn.disabled)return;var btn=e.target.closest("button");if(!btn)return;
+if(btn.id==="toggleAllBtn"){selectedMultipliers=(selectedMultipliers.length===8)?[3]:[2,3,4,5,6,7,8,9];updateMultiplierUI();return;}
+if(btn.dataset.val){
+var v=parseInt(btn.dataset.val,10),idx=selectedMultipliers.indexOf(v);
+if(idx!==-1){if(selectedMultipliers.length>1)selectedMultipliers.splice(idx,1);}
+else selectedMultipliers.push(v);
+updateMultiplierUI();
+}
+});
+
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function initMultiplierDeck(){multiplierDeck=selectedMultipliers.slice();if(!multiplierDeck.length)multiplierDeck=[3];shuffle(multiplierDeck);deckIndex=0;}
+function drawMultiplier(){if(multiplierDeck.length===1)return multiplierDeck[0];if(deckIndex>=multiplierDeck.length){shuffle(multiplierDeck);deckIndex=0;}return multiplierDeck[deckIndex++];}
+function generateOptions(correct,a,b){
+var opts=[correct];
+while(opts.length<3){
+var m=Math.floor(Math.random()*4),w;
+if(m===0)w=correct+(Math.random()<0.5?-1:1)*(Math.random()<0.5?1:2);
+else if(m===1){var d=Math.random()<0.5?-1:1,nb=b+d;w=(nb>=1&&nb<=9)?a*nb:correct+d*a;}
+else if(m===2)w=correct+(Math.random()<0.5?-1:1)*a;
+else w=correct+(Math.random()<0.5?-1:1)*(Math.floor(Math.random()*4)+1);
+if(w>0&&opts.indexOf(w)===-1)opts.push(w);
+}
+return shuffle(opts);
+}
+function generateQuestionsMain(){
+var fs=[];for(var i=1;i<=CONFIG.TOTAL_QUESTIONS;i++)fs.push(i);shuffle(fs);
+var res=[];for(var k=0;k<fs.length;k++){var b=fs[k],a=drawMultiplier(),c=a*b;res.push({a:a,b:b,correct:c,options:generateOptions(c,a,b)});}
+return res;
+}
+
+var currentGroupKey=null,pokemonStages=[],questions=[],currentIndex=0,correctCount=0,wrongList=[],isReviewMode=false,reviewWrongList=[],startTime=0,timerId=null,currentPokemonStageIndex=0;
+function applyPokemonStage(idx,eff){
+var st=pokemonStages[idx];if(!st)return;
+var upd=function(){pokemonImage.src=resolveImgUrl(st.img);pokemonImage.alt=st.name;pokemonImage.onerror=function(){this.src=CONFIG.PLACEHOLDER_IMG;};pokemonName.textContent="Lv."+st.level+" "+st.name;pokemonDesc.textContent=st.desc;};
+if(eff){pokemonImgWrap.classList.add("evolving");setTimeout(upd,200);setTimeout(function(){pokemonImgWrap.classList.remove("evolving");},450);}else upd();
+}
+function setCurrentGroup(k){currentGroupKey=k;pokemonStages=pokemonGroups[k].stages||[];currentPokemonStageIndex=0;applyPokemonStage(0,false);}
+function getCoverStageForGroup(k){var g=pokemonGroups[k],sts=g.stages||[],cl=g.coverLevel||1,idx=Math.max(0,Math.min(sts.length-1,cl-1));return sts[idx]||sts[0];}
+function getBaseStageIndexFromCorrect(c){return Math.min(Math.floor(c/4),2);}
+function updatePokemonStageDuringGame(){var b=getBaseStageIndexFromCorrect(correctCount);if(b>currentPokemonStageIndex){currentPokemonStageIndex=b;applyPokemonStage(b,true);}}
+function evaluateFinalStageIndex(c,tot,avg){if(c<tot)return getBaseStageIndexFromCorrect(c);if(avg<=CONFIG.AVG_TIME_LIMIT.MEGA)return 3;if(avg<=CONFIG.AVG_TIME_LIMIT.STAGE2)return 2;if(avg<=CONFIG.AVG_TIME_LIMIT.STAGE1)return 1;return 0;}
+
+function buildStarterSelectFromGroups(){
+starterSelectEl.innerHTML="";var keys=Object.keys(pokemonGroups);if(!keys.length)return;
+var diff=getCurrentDifficulty(),avail=[];
+for(var i=0;i<keys.length;i++)if(pokemonGroups[keys[i]].minDifficulty<=diff)avail.push(keys[i]);
+if(!currentGroupKey||avail.indexOf(currentGroupKey)===-1)currentGroupKey=avail[0]||keys[0];
+for(var j=0;j<keys.length;j++){
+(function(key){
+var g=pokemonGroups[key],en=g.minDifficulty<=diff,cov=getCoverStageForGroup(key);
+var card=document.createElement("div");card.className="starter-card";card.dataset.group=key;
+var img=document.createElement("img");img.alt=key;img.src=resolveImgUrl(cov.img);img.onerror=function(){this.src=CONFIG.PLACEHOLDER_IMG;};card.appendChild(img);
+if(!en)card.classList.add("disabled");else card.classList.add(key===currentGroupKey?"selected":"faded");
+card.addEventListener("click",function(){
+if(!en||startBtn.disabled)return;currentGroupKey=key;
+var cs=starterSelectEl.children;for(var m=0;m<cs.length;m++){if(!cs[m].classList.contains("disabled")){cs[m].classList.remove("selected");cs[m].classList.add("faded");}}
+card.classList.add("selected");card.classList.remove("faded");setCurrentGroup(key);
+});
+starterSelectEl.appendChild(card);
+})(keys[j]);
+}
+setCurrentGroup(currentGroupKey);
+}
+
+function updateTimer(){timeDisplay.textContent=((performance.now()-startTime)/1000).toFixed(1);}
+function startTimer(){startTime=performance.now();timerId=setInterval(updateTimer,100);}
+function stopTimer(){if(timerId)clearInterval(timerId);timerId=null;updateTimer();}
+function resetGameState(){
+questions=[];currentIndex=0;correctCount=0;wrongList=[];isReviewMode=false;reviewWrongList=[];
+feedbackEl.textContent="";feedbackEl.className="feedback";questionCountEl.textContent="0 / "+CONFIG.TOTAL_QUESTIONS;timeDisplay.textContent="0.0";
+summaryEl.style.display="none";questionCard.classList.remove("active");questionHeader.textContent="";questionText.textContent="";optionsContainer.innerHTML="";
+wrongInfoEl.textContent="";noWrongMsg.style.display="none";reviewBtn.style.display="none";currentPokemonStageIndex=0;applyPokemonStage(0,false);
+}
+function startGame(){starterSelectEl.style.display="none";resetGameState();initMultiplierDeck();questions=generateQuestionsMain();questionCard.classList.add("active");setMultiplierPillsDisabled(true);startBtn.disabled=true;startTimer();renderCurrentQuestion();}
+function startReviewMode(){
+if(!wrongList.length)return;isReviewMode=true;reviewWrongList=[];
+questions=[];for(var i=0;i<wrongList.length;i++){var it=wrongList[i];questions.push({a:it.a,b:it.b,correct:it.correct,options:generateOptions(it.correct,it.a,it.b)});}
+currentIndex=0;summaryEl.style.display="none";questionCard.classList.add("active");setMultiplierPillsDisabled(true);startBtn.disabled=true;startTimer();renderCurrentQuestion();
+}
+function renderCurrentQuestion(){
+if(currentIndex>=questions.length){if(isReviewMode)endReview();else endGame();return;}
+var q=questions[currentIndex],tot=questions.length;
+questionHeader.textContent=(isReviewMode?"錯題練習":"主題測驗")+"第 "+(currentIndex+1)+" 題，共 "+tot+" 題";
+questionText.textContent=q.a+" × "+q.b+" = ?";questionCountEl.textContent=(currentIndex+1)+" / "+tot;
+feedbackEl.textContent="";feedbackEl.className="feedback";optionsContainer.innerHTML="";
+for(var i=0;i<q.options.length;i++){
+(function(opt){var btn=document.createElement("button");btn.className="option-btn";btn.textContent=opt;btn.addEventListener("click",function(){handleAnswer(opt);});optionsContainer.appendChild(btn);})(q.options[i]);
+}
+}
+function handleAnswer(val){
+var q=questions[currentIndex],ok=(val===q.correct);
+if(!isReviewMode){
+if(ok){correctCount++;feedbackEl.textContent="答對了！👍";feedbackEl.className="feedback correct";updatePokemonStageDuringGame();}
+else{feedbackEl.textContent="可惜，正確答案是 "+q.correct;feedbackEl.className="feedback wrong";wrongList.push({a:q.a,b:q.b,correct:q.correct});}
+}else{
+if(ok){feedbackEl.textContent="答對了！👍";feedbackEl.className="feedback correct";}
+else{feedbackEl.textContent="可惜，正確答案是 "+q.correct;feedbackEl.className="feedback wrong";reviewWrongList.push({a:q.a,b:q.b});}
+}
+var bs=optionsContainer.querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].disabled=true;
+setTimeout(function(){currentIndex++;renderCurrentQuestion();},650);
+}
+function endGame(){
+stopTimer();setMultiplierPillsDisabled(false);startBtn.disabled=false;
+var tot=CONFIG.TOTAL_QUESTIONS,el=parseFloat(timeDisplay.textContent)||0,avg=el/tot;
+sumTotalEl.textContent=tot+" 題";sumCorrectEl.textContent=correctCount+" 題";sumTimeEl.textContent=el.toFixed(1);sumAvgTimeEl.textContent=avg.toFixed(2);
+var fIdx=evaluateFinalStageIndex(correctCount,tot,avg),eff=(fIdx!==currentPokemonStageIndex);
+currentPokemonStageIndex=fIdx;applyPokemonStage(fIdx,eff);
+summaryBadge.textContent="Lv."+(fIdx+1)+" "+(pokemonStages[fIdx]?pokemonStages[fIdx].name:"完成");
+addFinalRewardToCollection(currentGroupKey,fIdx);
+if(!wrongList.length){
+wrongInfoEl.textContent="";noWrongMsg.style.display="block";
+noWrongMsg.textContent=(avg>CONFIG.AVG_TIME_LIMIT.STAGE1)?"全部答對！下次加快速度（平均 12 秒內）就能進化囉！":"太厲害了！全部答對 🎉";
+reviewBtn.style.display="none";
+}else{noWrongMsg.style.display="none";wrongInfoEl.textContent="這次有 "+wrongList.length+" 題答錯，可以進入錯題練習再試一次！";reviewBtn.style.display="inline-block";}
+summaryEl.style.display="block";questionCard.classList.remove("active");
+}
+function endReview(){
+stopTimer();setMultiplierPillsDisabled(false);startBtn.disabled=false;
+var tot=questions.length,el=parseFloat(timeDisplay.textContent)||0,avg=tot>0?(el/tot):0,cor=tot-reviewWrongList.length;
+sumTotalEl.textContent=tot+" 題";sumCorrectEl.textContent=cor+" 題";sumTimeEl.textContent=el.toFixed(1);sumAvgTimeEl.textContent=avg.toFixed(2);
+summaryBadge.textContent="錯題練習完成";
+if(!reviewWrongList.length){wrongInfoEl.textContent="";noWrongMsg.style.display="block";noWrongMsg.textContent="錯題全部攻克了！太棒了 🎉";}
+else{noWrongMsg.style.display="none";wrongInfoEl.textContent="還有 "+reviewWrongList.length+" 題比較難，下次再加油！";}
+reviewBtn.style.display="none";summaryEl.style.display="block";questionCard.classList.remove("active");isReviewMode=false;
+}
+function restartGame(){resetGameState();setMultiplierPillsDisabled(false);startBtn.disabled=false;starterSelectEl.style.display="flex";buildStarterSelectFromGroups();}
+
+function initApp(){
+try{
+startBtn.addEventListener("click",startGame);
+restartBtn.addEventListener("click",restartGame);
+reviewBtn.addEventListener("click",startReviewMode);
+starterSelectEl.style.display="flex";
+updateMultiplierUI();
+showPage("game");
+}catch(err){
+var b=document.getElementById("errBanner");
+if(b){b.style.display="block";b.textContent="初始化失敗: "+err.message;}
+}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initApp);else initApp();
+</script>
+</body>
+</html>

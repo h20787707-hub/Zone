@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>英語護照｜進階級 — 單字與句型自學網站</title>
+<style>
+  :root {
+    --primary: #15803d;
+    --primary-dark: #14532d;
+    --primary-light: #dcfce7;
+    --primary-mid: #22c55e;
+    --accent: #0d9488;
+    --accent-light: #ccfbf1;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --bg: #f0fdf4;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #bbf7d0;
+    --shadow: 0 6px 20px rgba(20, 83, 45, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "微軟正黑體", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(180deg, #dcfce7 0%, #f0fdf4 260px, #f8fafc 100%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, #14532d 0%, #15803d 55%, #0d9488 100%);
+    color: #fff;
+    padding: 18px 20px 14px;
+    box-shadow: 0 4px 16px rgba(20, 83, 45, 0.22);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: 0.5px;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .header-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-btn {
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+  .pill-btn:hover { background: rgba(255,255,255,0.26); }
+  .pill-btn.active {
+    background: #fff;
+    color: var(--primary-dark);
+    border-color: #fff;
+  }
+  .user-chip {
+    background: rgba(255,255,255,0.95);
+    color: var(--primary-dark);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .user-chip img {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+  }
+  .nav-tabs {
+    max-width: 1120px;
+    margin: 14px auto 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .nav-tab {
+    border: none;
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.18s;
+    font-family: inherit;
+  }
+  .nav-tab:hover { background: rgba(255,255,255,0.28); }
+  .nav-tab.active {
+    background: #fff;
+    color: var(--primary-dark);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  }
+  main {
+    max-width: 1120px;
+    margin: 20px auto 50px;
+    padding: 0 16px;
+  }
+  .stats-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .stat-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+  .stat-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 6px 12px;
+    border-radius: 10px;
+  }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Controls & Filters */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  select, input[type="text"] {
+    padding: 9px 13px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 0.94rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+  }
+  select:focus, input[type="text"]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.14);
+  }
+  .btn {
+    border: none;
+    border-radius: 11px;
+    padding: 9px 16px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #0f766e; }
+  .btn-soft { background: var(--primary-light); color: var(--primary-dark); }
+  .btn-soft:hover { background: #bbf7d0; }
+  .btn-warn { background: var(--warn-light); color: #92400e; }
+  .btn-warn:hover { background: #fde68a; }
+  .btn-outline {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    color: var(--text);
+  }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary-dark); }
+
+  /* Vocab Grid */
+  .part-title {
+    margin: 22px 0 12px;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, #dcfce7, #ecfdf5);
+    border-left: 5px solid var(--primary);
+    border-radius: 10px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 12px;
+  }
+  .word-card {
+    background: var(--card);
+    border: 1.5px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 14px;
+    transition: all 0.18s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .word-card:hover {
+    border-color: var(--primary-mid);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .word-card.mastered {
+    border-color: #4ade80;
+    background: #f7fee7;
+  }
+  .word-card.wrong-mark {
+    border-color: #fbbf24;
+    background: #fffbeb;
+  }
+  .wc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .page-tag {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .star-btn {
+    border: none;
+    background: none;
+    font-size: 1.15rem;
+    cursor: pointer;
+    padding: 2px 4px;
+    line-height: 1;
+  }
+  .wc-en {
+    font-size: 1.38rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 2px 0 4px;
+    letter-spacing: 0.3px;
+  }
+  .wc-zh {
+    font-size: 0.96rem;
+    color: #334155;
+    font-weight: 600;
+    min-height: 22px;
+  }
+  .wc-zh.hidden-zh {
+    color: transparent;
+    background: #e2e8f0;
+    border-radius: 6px;
+    user-select: none;
+    cursor: pointer;
+  }
+  .wc-zh.hidden-zh::after {
+    content: "點擊偷看中文";
+    color: #64748b;
+    font-size: 0.8rem;
+    display: block;
+    text-align: center;
+  }
+  .wc-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .wc-actions button {
+    flex: 1;
+    padding: 6px 8px;
+    font-size: 0.84rem;
+    border-radius: 8px;
+  }
+
+  /* Spelling Practice */
+  .spell-box {
+    max-width: 740px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .spell-prompt {
+    background: linear-gradient(135deg, #ecfdf5, #dcfce7);
+    border: 1.5px solid #86efac;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .spell-part-tag {
+    display: inline-block;
+    background: #fff;
+    color: var(--primary-dark);
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    border: 1px solid #bbf7d0;
+  }
+  .spell-zh-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin: 6px 0 12px;
+  }
+  .letter-slots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 18px 0;
+    min-height: 58px;
+  }
+  .letter-slot {
+    width: 46px;
+    height: 54px;
+    border: 2.5px dashed #4ade80;
+    border-radius: 12px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    cursor: pointer;
+    transition: 0.15s;
+    user-select: none;
+  }
+  .letter-slot.filled {
+    border-style: solid;
+    border-color: var(--primary);
+    background: #f0fdf4;
+    box-shadow: 0 3px 8px rgba(21,128,61,0.12);
+  }
+  .letter-slot.locked {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+  .letter-slot.space-slot {
+    width: 24px;
+    border: none;
+    background: transparent;
+    cursor: default;
+  }
+  .letter-slot.hyphen-slot {
+    width: 30px;
+    border: none;
+    background: transparent;
+    color: var(--primary-dark);
+    cursor: default;
+  }
+  .letter-slot.error-shake {
+    border-color: var(--danger);
+    background: var(--danger-light);
+    color: var(--danger);
+    animation: shake 0.35s;
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .letter-pool {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    min-height: 76px;
+    margin-bottom: 16px;
+  }
+  .letter-tile {
+    width: 46px;
+    height: 50px;
+    border-radius: 12px;
+    border: 2px solid #86efac;
+    background: #fff;
+    color: #0f172a;
+    font-size: 1.45rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 0 #86efac;
+    transition: 0.14s;
+    user-select: none;
+  }
+  .letter-tile:hover {
+    transform: translateY(-2px);
+    background: #f0fdf4;
+  }
+  .letter-tile.used {
+    opacity: 0.25;
+    pointer-events: none;
+    transform: none;
+  }
+  .qwerty-pad {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 12px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+  }
+  .qwerty-row {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .q-key {
+    min-width: 36px;
+    height: 44px;
+    padding: 0 8px;
+    border-radius: 9px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e293b;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #cbd5e1;
+    font-family: inherit;
+  }
+  .q-key:active { transform: translateY(2px); box-shadow: none; }
+  .q-key.wide { min-width: 68px; background: #e2e8f0; font-size: 0.9rem; }
+
+  /* Sentence Drag & Drop */
+  .sentence-list-card {
+    background: #fff;
+    border: 1.5px solid #dcfce7;
+    border-radius: 14px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .sent-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.86rem;
+    margin-right: 10px;
+  }
+  .drop-zone {
+    min-height: 76px;
+    background: #f0fdf4;
+    border: 2.5px dashed #22c55e;
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 0;
+    transition: 0.18s;
+  }
+  .drop-zone.drag-over {
+    background: #dcfce7;
+    border-color: var(--primary-dark);
+    transform: scale(1.01);
+  }
+  .word-pool {
+    min-height: 76px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .word-chip {
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #fff;
+    border: 2px solid #4ade80;
+    color: #0f172a;
+    font-size: 1.12rem;
+    font-weight: 800;
+    cursor: grab;
+    user-select: none;
+    box-shadow: 0 3px 0 #4ade80;
+    transition: transform 0.14s, background 0.14s;
+    touch-action: none;
+  }
+  .word-chip:hover {
+    background: #ecfdf5;
+    transform: translateY(-2px);
+  }
+  .word-chip.in-zone {
+    background: #dcfce7;
+    border-color: #16a34a;
+    box-shadow: 0 3px 0 #16a34a;
+  }
+  .word-chip.wrong-pos {
+    background: var(--danger-light);
+    border-color: var(--danger);
+    color: var(--danger);
+    box-shadow: 0 3px 0 #fca5a5;
+    animation: shake 0.35s;
+  }
+  .feedback-banner {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 12px 0;
+    display: none;
+  }
+  .feedback-banner.ok {
+    display: block;
+    background: #dcfce7;
+    color: #14532d;
+    border: 1.5px solid #4ade80;
+  }
+  .feedback-banner.err {
+    display: block;
+    background: var(--danger-light);
+    color: #991b1b;
+    border: 1.5px solid #fca5a5;
+  }
+
+  /* Custom Toast & Dialog Modals (Replaces native alert/confirm) */
+  .toast-bar {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #14532d;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+  }
+  .toast-bar.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Certificate & Info Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .cert-card {
+    background: #fff;
+    max-width: 560px;
+    width: 100%;
+    border-radius: 22px;
+    padding: 28px;
+    border: 6px double #16a34a;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+    position: relative;
+  }
+  .cert-card h2 {
+    color: var(--primary-dark);
+    margin: 8px 0;
+    font-size: 1.65rem;
+  }
+  .cert-seal {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #16a34a, #0d9488);
+    color: #fff;
+    font-size: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (max-width: 640px) {
+    .brand h1 { font-size: 1.15rem; }
+    .letter-slot, .letter-tile { width: 40px; height: 46px; font-size: 1.3rem; }
+    .word-chip { padding: 8px 13px; font-size: 1.02rem; }
+  }
+  @media print {
+    header, .nav-tabs, .stats-bar, main { display: none !important; }
+    .modal-backdrop { position: static; background: none; display: block !important; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">🌿</div>
+      <div>
+        <h1>英語護照｜進階級</h1>
+        <p>Part 1 ～ Part 18 分類單字與 15 大日常句型互動自學網</p>
+      </div>
+    </div>
+    <div class="header-tools">
+      <button id="speedBtn" class="pill-btn" onclick="toggleSpeed()">🐢 語速：正常 (1.0x)</button>
+      <div id="authArea">
+        <button class="pill-btn active" onclick="handleGoogleLogin()">🔐 Google 登入存進度</button>
+      </div>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-tab="vocab" onclick="switchTab('vocab', this)">📖 單字總覽 (Part 1–18)</button>
+    <button class="nav-tab" data-tab="spell" onclick="switchTab('spell', this)">✍️ 拼單字練習</button>
+    <button class="nav-tab" data-tab="sentence" onclick="switchTab('sentence', this)">🧩 拖拉組句型 (15句)</button>
+  </div>
+</header>
+
+<main>
+  <!-- 學習進度條 -->
+  <div class="stats-bar">
+    <div class="stat-items">
+      <div class="stat-badge">✅ 已拼對單字：<span id="statMastered">0</span> / <span id="statTotalWords">0</span></div>
+      <div class="stat-badge" style="background:#fef3c7;color:#92400e;">⭐ 錯題加強：<span id="statWrong">0</span> 字</div>
+      <div class="stat-badge" style="background:#ccfbf1;color:#115e59;">🧩 句型通關：<span id="statSent">0</span> / 15 句</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span id="syncStatus" style="font-size:0.82rem;color:#64748b;">💾 目前為本機儲存（登入可雲端同步）</span>
+      <button class="btn btn-outline" style="padding:5px 10px;font-size:0.8rem;" onclick="openResetModal()">重設進度</button>
+    </div>
+  </div>
+
+  <!-- 分頁一：單字總覽 -->
+  <section id="sec-vocab" class="section active">
+    <div class="panel">
+      <div class="filter-row">
+        <div class="filter-group">
+          <select id="partFilter" onchange="renderVocab()">
+            <option value="ALL">📚 顯示全部主題 (Part 1 ~ Part 18)</option>
+          </select>
+          <select id="statusFilter" onchange="renderVocab()">
+            <option value="all">全部單字</option>
+            <option value="unmastered">尚未拼對</option>
+            <option value="mastered">已拼對精通</option>
+            <option value="wrong">⭐ 錯題加強清單</option>
+          </select>
+          <input type="text" id="searchInput" placeholder="🔍 搜尋英文或中文..." oninput="renderVocab()" />
+        </div>
+        <div class="filter-group">
+          <button id="hideZhBtn" class="btn btn-soft" onclick="toggleHideZh()">🙈 遮住中文自我考驗</button>
+        </div>
+      </div>
+    </div>
+    <div id="vocabContainer"></div>
+  </section>
+
+  <!-- 分頁二：拼單字練習 -->
+  <section id="sec-spell" class="section">
+    <div class="panel">
+      <div class="filter-row">
+        <div class="filter-group">
+          <label style="font-weight:700;color:var(--primary-dark);">練習範圍：</label>
+          <select id="spellScope" onchange="initSpellingList()">
+            <option value="ALL">全部進階單字</option>
+            <option value="WRONG">⭐ 只練錯題加強清單</option>
+          </select>
+          <select id="spellMode" onchange="renderSpellQuestion()">
+            <option value="tiles">🧱 字母積木拼字（純原字母）</option>
+            <option value="tiles_hard">🔥 字母積木拼字（+2 干擾字母）</option>
+            <option value="keyboard">⌨️ 鍵盤輸入拼寫</option>
+          </select>
+        </div>
+        <div style="font-weight:700;color:var(--primary-dark);">
+          進度：<span id="spellCounter">1 / 1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel spell-box">
+      <div class="spell-prompt">
+        <div id="spellPartTag" class="spell-part-tag">Part 1</div>
+        <div id="spellZh" class="spell-zh-title">蜜蜂</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="speakCurrentSpell()">🔊 聽發音</button>
+          <button class="btn btn-warn" onclick="giveSpellHint()">💡 提示一個字母</button>
+          <button class="btn btn-outline" onclick="clearSpellSlots()">🔄 清空重拼</button>
+        </div>
+      </div>
+
+      <!-- 字母空格區（無底部數字） -->
+      <div id="letterSlots" class="letter-slots"></div>
+
+      <!-- 字母積木池 或 虛擬鍵盤 -->
+      <div id="letterPool" class="letter-pool"></div>
+      <div id="qwertyPad" class="qwerty-pad" style="display:none;"></div>
+
+      <div id="spellFeedback" class="feedback-banner"></div>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+        <button class="btn btn-outline" onclick="prevSpell()">⬅️ 上一題</button>
+        <button class="btn btn-primary" onclick="checkSpelling()">✓ 檢查拼字</button>
+        <button class="btn btn-accent" onclick="nextSpell()">下一題 ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分頁三：拖拉組句型 -->
+  <section id="sec-sentence" class="section">
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;color:var(--primary-dark);font-size:1.22rem;">🧩 拖拉單字積木組成正確句子</h2>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">支援滑鼠或平板手指拖拉（也可直接點擊積木快速移動），組好後按「檢查句子」！</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="font-weight:800;color:var(--primary-dark);">第 <span id="sentIdxLabel">1</span> / 15 題</span>
+          <button class="btn btn-soft" onclick="openCertModal()">🏅 查看通關證書</button>
+        </div>
+      </div>
+
+      <div class="spell-prompt" style="text-align:center;">
+        <div id="sentZhPrompt" style="font-size:1.45rem;font-weight:800;color:var(--primary-dark);margin-bottom:10px;">
+          他正在桌子底下睡覺。
+        </div>
+        <button class="btn btn-primary" onclick="speakCurrentSentence()">🔊 聽整句發音提示</button>
+      </div>
+
+      <div style="font-weight:700;color:var(--primary-dark);font-size:0.92rem;">📥 句子組合區（可左右拖拉調整單字順序）：</div>
+      <div id="sentenceDropZone" class="drop-zone"></div>
+
+      <div style="font-weight:700;color:#475569;font-size:0.92rem;">🧱 單字積木池（拖拉或點擊放入上方）：</div>
+      <div id="sentenceWordPool" class="word-pool"></div>
+
+      <div id="sentFeedback" class="feedback-banner"></div>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="prevSentence()">⬅️ 上一句</button>
+        <button class="btn btn-outline" onclick="resetCurrentSentence()">🔄 重排本句</button>
+        <button class="btn btn-primary" onclick="checkSentence()">✓ 檢查句子</button>
+        <button class="btn btn-accent" onclick="nextSentence()">下一句 ➡️</button>
+      </div>
+    </div>
+
+    <!-- 15 句總覽與跟讀 -->
+    <div class="panel">
+      <h3 style="margin:0 0 12px;color:var(--primary-dark);">📋 進階級 15 大必學句型總覽（點擊可直接跳題練習）</h3>
+      <div id="sentenceOverviewList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 提示浮動框 -->
+<div id="toastBar" class="toast-bar">提示訊息</div>
+
+<!-- 通關證書彈窗 -->
+<div id="certModal" class="modal-backdrop" onclick="if(event.target===this) closeCertModal()">
+  <div class="cert-card">
+    <div class="cert-seal">🏆</div>
+    <div style="font-weight:800;color:var(--accent);letter-spacing:2px;font-size:0.88rem;">CERTIFICATE OF ACHIEVEMENT</div>
+    <h2>英語護照｜進階級 學習證書</h2>
+    <p style="color:#475569;margin:8px 0 14px;">茲證明學生已完成「英語護照｜進階級」線上單字與句型自主學習挑戰！</p>
+    <div style="margin:12px 0;" class="no-print">
+      <input type="text" id="certStudentName" placeholder="請輸入班級與姓名（例：五年甲班 王小明）" style="width:85%;text-align:center;font-weight:700;" />
+    </div>
+    <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:14px;margin:12px 0;text-align:left;font-size:0.95rem;line-height:1.8;">
+      <div>👤 學生姓名：<strong id="certDisplayName">自主學習小達人</strong></div>
+      <div>✅ 已拼對單字：<strong id="certWords">0</strong> 個</div>
+      <div>🧩 句型組裝通關：<strong id="certSents">0</strong> / 15 句</div>
+      <div>📅 認證日期：<strong id="certDate"></strong></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;" class="no-print">
+      <button class="btn btn-primary" onclick="window.print()">🖨️ 列印 / 另存 PDF 證書</button>
+      <button class="btn btn-outline" onclick="closeCertModal()">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase 老師設定說明彈窗 -->
+<div id="firebaseGuideModal" class="modal-backdrop" onclick="if(event.target===this) closeFirebaseGuide()">
+  <div class="cert-card" style="text-align:left;border-width:2px;">
+    <h2 style="text-align:center;font-size:1.35rem;">⚙️ 老師設定區：啟用 Google 帳號雲端存檔</h2>
+    <p style="color:#475569;font-size:0.92rem;line-height:1.6;">
+      目前網頁正在以「本機儲存模式」運行（學生仍可正常練習並保留進度於同一台裝置）。若要讓學生登入 Google 帳號跨平板同步進度，請完成以下設定：
+    </p>
+    <ol style="font-size:0.9rem;color:#334155;line-height:1.7;padding-left:20px;background:#f0fdf4;padding:14px 18px 14px 32px;border-radius:12px;border:1px solid #bbf7d0;">
+      <li>前往 <strong>Firebase Console</strong> 建立免費專案，並開啟 <strong>Authentication &rarr; Google 登入</strong> 與 <strong>Firestore Database</strong>。</li>
+      <li>複製專案設定中的 <code>firebaseConfig</code> 金鑰物件。</li>
+      <li>用記事本或 VS Code 打開此 HTML 檔案，搜尋 <code>★ 老師設定區</code> 並貼上金鑰即可！</li>
+    </ol>
+    <div style="text-align:center;margin-top:16px;">
+      <button class="btn btn-primary" onclick="closeFirebaseGuide()">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- 重設進度確認彈窗 -->
+<div id="resetConfirmModal" class="modal-backdrop" onclick="if(event.target===this) closeResetModal()">
+  <div class="cert-card" style="max-width:420px;border-width:2px;border-color:#fca5a5;">
+    <h2 style="font-size:1.3rem;color:#991b1b;">⚠️ 確定要重設學習進度嗎？</h2>
+    <p style="color:#475569;font-size:0.92rem;line-height:1.6;">
+      這將會清空目前紀錄的「已拼對單字」、「錯題加強清單」與「句型通關紀錄」，且無法復原喔！
+    </p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;">
+      <button class="btn" style="background:#dc2626;color:#fff;" onclick="confirmResetProgress()">確定清空重設</button>
+      <button class="btn btn-outline" onclick="closeResetModal()">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK (選用：填入老師的 firebaseConfig 後即自動啟用 Google 登入與雲端存檔) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // ★ 老師設定區：請將 Firebase 專案的 firebaseConfig 貼在下方覆蓋範例值即可啟用雲端帳號登入
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  window.firebaseReady = false;
+  if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const provider = new GoogleAuthProvider();
+      window.firebaseReady = true;
+
+      window.fbSignIn = () => signInWithPopup(auth, provider);
+      window.fbSignOut = () => signOut(auth);
+      window.fbSaveProgress = async (uid, data) => {
+        await setDoc(doc(db, "advanced_passport_users", uid), data, { merge: true });
+      };
+
+      onAuthStateChanged(auth, async (user) => {
+        window.currentUser = user || null;
+        window.updateAuthUI();
+        if (user) {
+          document.getElementById("syncStatus").textContent = "☁️ 雲端同步中...";
+          const snap = await getDoc(doc(db, "advanced_passport_users", user.uid));
+          if (snap.exists()) {
+            window.mergeRemoteProgress(snap.data());
+          } else {
+            await window.fbSaveProgress(user.uid, window.state);
+          }
+          document.getElementById("syncStatus").textContent = "☁️ 已與 Google 帳號雲端同步";
+        } else {
+          document.getElementById("syncStatus").textContent = "💾 目前為本機儲存（登入可雲端同步）";
+        }
+      });
+    } catch (e) {
+      console.warn("Firebase init skipped:", e);
+    }
+  }
+</script>
+
+<script>
+// 完整收錄 進階英語.docx 的 Part 1 ~ Part 18 單字與頁碼
+const RAW_PARTS = [
+  { part: "Part 1　Animals & Insects 動物／昆蟲", pages: [
+    ["P. 01", ["bee","cat","cow","dog","pet","pig","bear","bird","duck"]],
+    ["P. 02", ["fish","frog","lion","mice","hippo","horse","koala","mouse","panda"]],
+    ["P. 03", ["sheep","snake","tiger","whale","zebra","animal","monkey","rabbit","spider"]],
+    ["P. 04", ["turtle","chicken","elephant","butterfly"]]
+  ]},
+  { part: "Part 2　Clothing & Accessories 衣服／配件", pages: [
+    ["P. 05", ["bag","cap","hat","coat","wear","dress","pants","shirt","T-shirt"]],
+    ["P. 06", ["skirt","socks","jacket","pocket","shorts","shoes","clothes"]],
+    ["P. 07", ["glasses","sweater","umbrella"]]
+  ]},
+  { part: "Part 3　Colors 顏色", pages: [
+    ["P. 08", ["color","red","blue","gray","pink","black","brown","green","white"]],
+    ["P. 09", ["orange","purple","yellow"]]
+  ]},
+  { part: "Part 4　Family 家庭", pages: [
+    ["P. 10", ["dad","daddy","father","mom","mommy","mother","parent","son"]],
+    ["P. 11", ["sister","brother","family","grandfather","grandpa","grandmother","grandma","aunt"]],
+    ["P. 12", ["uncle","grow"]]
+  ]},
+  { part: "Part 5　Food & Drink 食物／飲料", pages: [
+    ["P. 13", ["fruit","apple","peach","lemon","grape","banana","orange","strawberry","watermelon"]],
+    ["P. 14", ["breakfast","lunch","dinner","drink","milk","tea","egg","bread","pie"]],
+    ["P. 15", ["eat","cook","fish","soup","food","beef","pork","duck","chicken"]],
+    ["P. 16", ["cake","rice","juice","water","candy","salad","pizza"]],
+    ["P. 17", ["full","dumpling","hungry","taste","thirsty","yummy","pumpkin","ice cream","sweet"]],
+    ["P. 18", ["sandwich","hamburger"]]
+  ]},
+  { part: "Part 6　Forms of address 稱謂", pages: [
+    ["P. 19", ["name"]]
+  ]},
+  { part: "Part 7　Geographical terms 地理名詞", pages: [
+    ["P. 20", ["sea","lake","beach","river","desert","island"]]
+  ]},
+  { part: "Part 8　Holidays & Festivals 節日／節慶", pages: [
+    ["P. 21", ["Christmas"]]
+  ]},
+  { part: "Part 9　Health 健康", pages: [
+    ["P. 22", ["well","sick","cold","strong","tired","toothache","headache"]]
+  ]},
+  { part: "Part 10　House & Apartments 房子／公寓", pages: [
+    ["P. 23", ["key","fan","bed","house","wall","mop","door","lamp","sweep"]],
+    ["P. 24", ["wash","home","chair","desk","table","towel","floor","shelf","garden"]],
+    ["P. 25", ["shower","computer","sofa","street","clean"]],
+    ["P. 26", ["kitchen","bathroom","bedroom","dining room","living room"]]
+  ]},
+  { part: "Part 11　Money 金錢", pages: [
+    ["P. 27", ["buy","free","money"]]
+  ]},
+  { part: "Part 12　Numbers 數字", pages: [
+    ["P. 28", ["zero","one","two","three","four","five"]],
+    ["P. 29", ["six","seven","eight","nine","ten"]],
+    ["P. 30", ["eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"]],
+    ["P. 31", ["twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety","hundred"]],
+    ["P. 32", ["number"]],
+    ["P. 33", ["first","second","third","last"]]
+  ]},
+  { part: "Part 13　Occupations 職業", pages: [
+    ["P. 34", ["job","work","worker","cook","nurse","doctor","actor","actress","singer"]],
+    ["P. 35", ["driver","farmer","mailman","waiter","waitress","police officer"]]
+  ]},
+  { part: "Part 14　Parts of body 身體部位", pages: [
+    ["P. 36", ["head","hair","face","eye","ear","nose","mouth","hand","tooth","leg","teeth","feet","foot","back"]]
+  ]},
+  { part: "Part 15　People 人", pages: [
+    ["P. 37", ["person","people","baby","kid","boy","man","girl","woman"]]
+  ]},
+  { part: "Part 16　Personal characteristics 個性／特點", pages: [
+    ["P. 38", ["bad","good","nice","lazy","cute","smart"]],
+    ["P. 39", ["old","young","busy","tall","short","thin","heavy"]],
+    ["P. 40", ["pretty","beautiful","angry","mad","happy"]],
+    ["P. 41", ["excited","bored"]]
+  ]},
+  { part: "Part 17　Place & Direction 地點／方位", pages: [
+    ["P. 42", ["there","left","right","here","back"]],
+    ["P. 43", ["bank","park","zoo","shop","store","bookstore","market","supermarket","office"]],
+    ["P. 44", ["post office","restroom","restaurant","museum","hospital","fire station","movie theater","police station"]],
+    ["P. 45", ["department store","Taiwan","the UK","the USA","Japan"]],
+    ["P. 46", ["India","Singapore","Italy"]]
+  ]},
+  { part: "Part 18　School 學校", pages: [
+    ["P. 47", ["school","class","art","draw","math","music","English","Chinese"]],
+    ["P. 48", ["ask","answer","speak","talk","listen","read","study"]],
+    ["P. 49", ["test","write","question","book","glue","pen","pencil","marker"]],
+    ["P. 50", ["eraser","paper","ruler","student","friend","teacher","homework","story","picture"]]
+  ]}
+];
+
+const ZH_DICT = {
+  "bee":"蜜蜂","cat":"貓","cow":"乳牛","dog":"狗","pet":"寵物","pig":"豬","bear":"熊","bird":"鳥","duck":"鴨子",
+  "fish":"魚／魚肉","frog":"青蛙","lion":"獅子","mice":"老鼠(複數)","hippo":"河馬","horse":"馬","koala":"無尾熊","mouse":"老鼠","panda":"熊貓",
+  "sheep":"綿羊","snake":"蛇","tiger":"老虎","whale":"鯨魚","zebra":"斑馬","animal":"動物","monkey":"猴子","rabbit":"兔子","spider":"蜘蛛",
+  "turtle":"烏龜","chicken":"雞／雞肉","elephant":"大象","butterfly":"蝴蝶",
+  "bag":"袋子／書包","cap":"鴨舌帽","hat":"帽子","coat":"外套","wear":"穿戴","dress":"洋裝","pants":"長褲","shirt":"襯衫","T-shirt":"T恤",
+  "skirt":"裙子","socks":"襪子","jacket":"夾克","pocket":"口袋","shorts":"短褲","shoes":"鞋子","clothes":"衣服",
+  "glasses":"眼鏡","sweater":"毛衣","umbrella":"雨傘",
+  "color":"顏色","red":"紅色","blue":"藍色","gray":"灰色","pink":"粉紅色","black":"黑色","brown":"棕色","green":"綠色","white":"白色",
+  "orange":"橘色／柳橙","purple":"紫色","yellow":"黃色",
+  "dad":"爸爸","daddy":"爹地","father":"父親","mom":"媽媽","mommy":"媽咪","mother":"母親","parent":"父母之一","son":"兒子",
+  "sister":"姊姊／妹妹","brother":"哥哥／弟弟","family":"家庭／家人","grandfather":"祖父／外公","grandpa":"爺爺／外公","grandmother":"祖母／外婆","grandma":"奶奶／外婆","aunt":"阿姨／姑姑",
+  "uncle":"叔叔／舅舅","grow":"成長／種植",
+  "fruit":"水果","apple":"蘋果","peach":"桃子","lemon":"檸檬","grape":"葡萄","banana":"香蕉","strawberry":"草莓","watermelon":"西瓜",
+  "breakfast":"早餐","lunch":"午餐","dinner":"晚餐","drink":"飲料／喝","milk":"牛奶","tea":"茶","egg":"蛋","bread":"麵包","pie":"派",
+  "eat":"吃","cook":"煮飯／廚師","soup":"湯","food":"食物","beef":"牛肉","pork":"豬肉",
+  "cake":"蛋糕","rice":"米飯","juice":"果汁","water":"水","candy":"糖果","salad":"沙拉","pizza":"披薩",
+  "full":"飽的／滿的","dumpling":"水餃","hungry":"飢餓的","taste":"品嚐／味道","thirsty":"口渴的","yummy":"美味的","pumpkin":"南瓜","ice cream":"冰淇淋","sweet":"甜的／糖果",
+  "sandwich":"三明治","hamburger":"漢堡",
+  "name":"名字",
+  "sea":"大海","lake":"湖泊","beach":"海灘","river":"河流","desert":"沙漠","island":"島嶼",
+  "Christmas":"聖誕節",
+  "well":"健康的／好地","sick":"生病的","cold":"寒冷的／感冒","strong":"強壯的","tired":"疲累的","toothache":"牙痛","headache":"頭痛",
+  "key":"鑰匙","fan":"電風扇","bed":"床","house":"房子","wall":"牆壁","mop":"拖地／拖把","door":"門","lamp":"檯燈","sweep":"掃地",
+  "wash":"清洗","home":"家","chair":"椅子","desk":"書桌","table":"桌子","towel":"毛巾","floor":"地板","shelf":"架子","garden":"花園",
+  "shower":"淋浴","computer":"電腦","sofa":"沙發","street":"街道","clean":"乾淨的／打掃",
+  "kitchen":"廚房","bathroom":"浴室","bedroom":"臥室","dining room":"餐廳","living room":"客廳",
+  "buy":"買","free":"免費的／空閒的","money":"金錢",
+  "zero":"零","one":"一","two":"二","three":"三","four":"四","five":"五",
+  "six":"六","seven":"七","eight":"八","nine":"九","ten":"十",
+  "eleven":"十一","twelve":"十二","thirteen":"十三","fourteen":"十四","fifteen":"十五","sixteen":"十六","seventeen":"十七","eighteen":"十八","nineteen":"十九",
+  "twenty":"二十","thirty":"三十","forty":"四十","fifty":"五十","sixty":"六十","seventy":"七十","eighty":"八十","ninety":"九十","hundred":"一百",
+  "number":"數字／號碼",
+  "first":"第一","second":"第二","third":"第三","last":"最後的",
+  "job":"工作","work":"工作","worker":"工人","nurse":"護士","doctor":"醫生","actor":"男演員","actress":"女演員","singer":"歌手",
+  "driver":"司機","farmer":"農夫","mailman":"郵差","waiter":"男服務生","waitress":"女服務生","police officer":"警察",
+  "head":"頭","hair":"頭髮","face":"臉","eye":"眼睛","ear":"耳朵","nose":"鼻子","mouth":"嘴巴","hand":"手","tooth":"牙齒(單數)","leg":"腿","teeth":"牙齒(複數)","feet":"腳(複數)","foot":"腳(單數)","back":"背部／後面",
+  "person":"人(單數)","people":"人們","baby":"嬰兒","kid":"小孩","boy":"男孩","man":"男人","girl":"女孩","woman":"女人",
+  "bad":"壞的","good":"好的","nice":"美好的／親切的","lazy":"懶惰的","cute":"可愛的","smart":"聰明的",
+  "old":"老的／舊的","young":"年輕的","busy":"忙碌的","tall":"高的","short":"矮的／短的","thin":"瘦的／薄的","heavy":"重的",
+  "pretty":"漂亮的","beautiful":"美麗的","angry":"生氣的","mad":"生氣的／瘋狂的","happy":"快樂的",
+  "excited":"興奮的","bored":"無聊的",
+  "there":"那裡","left":"左邊","right":"右邊／正確的","here":"這裡",
+  "bank":"銀行","park":"公園","zoo":"動物園","shop":"商店","store":"商店","bookstore":"書店","market":"市場","supermarket":"超級市場","office":"辦公室",
+  "post office":"郵局","restroom":"洗手間","restaurant":"餐廳","museum":"博物館","hospital":"醫院","fire station":"消防局","movie theater":"電影院","police station":"警察局",
+  "department store":"百貨公司","Taiwan":"台灣","the UK":"英國","the USA":"美國","Japan":"日本",
+  "India":"印度","Singapore":"新加坡","Italy":"義大利",
+  "school":"學校","class":"班級／課程","art":"美術","draw":"畫畫","math":"數學","music":"音樂","English":"英文","Chinese":"中文",
+  "ask":"問","answer":"回答／答案","speak":"說話","talk":"談話","listen":"聽","read":"閱讀","study":"讀書／學習",
+  "test":"考試","write":"寫","question":"問題","book":"書","glue":"膠水","pen":"原子筆","pencil":"鉛筆","marker":"彩色筆／麥克筆",
+  "eraser":"橡皮擦","paper":"紙","ruler":"尺","student":"學生","friend":"朋友","teacher":"老師","homework":"回家作業","story":"故事","picture":"圖片／圖畫"
+};
+
+const SENTENCES = [
+  { id: 1, en: "He's sleeping under the table.", zh: "他正在桌子底下睡覺。", tokens: ["He's", "sleeping", "under", "the", "table", "."] },
+  { id: 2, en: "Do you have math class on Monday?", zh: "你星期一有數學課嗎？", tokens: ["Do", "you", "have", "math", "class", "on", "Monday", "?"] },
+  { id: 3, en: "I'm going to the library.", zh: "我正要去圖書館。", tokens: ["I'm", "going", "to", "the", "library", "."] },
+  { id: 4, en: "How many lions are there?", zh: "那裡有多少隻獅子？", tokens: ["How", "many", "lions", "are", "there", "?"] },
+  { id: 5, en: "I have a runny nose.", zh: "我流鼻水了。", tokens: ["I", "have", "a", "runny", "nose", "."] },
+  { id: 6, en: "What would you like for lunch?", zh: "你午餐想吃什麼？", tokens: ["What", "would", "you", "like", "for", "lunch", "?"] },
+  { id: 7, en: "Whose soda is that on the chair?", zh: "椅子上那罐汽水是誰的？", tokens: ["Whose", "soda", "is", "that", "on", "the", "chair", "?"] },
+  { id: 8, en: "I'm from Taiwan.", zh: "我來自台灣。", tokens: ["I'm", "from", "Taiwan", "."] },
+  { id: 9, en: "I go to school by bike.", zh: "我騎腳踏車上學。", tokens: ["I", "go", "to", "school", "by", "bike", "."] },
+  { id: 10, en: "What do you do in your free time?", zh: "你空閒時間都在做什麼？", tokens: ["What", "do", "you", "do", "in", "your", "free", "time", "?"] },
+  { id: 11, en: "I get up at six thirty.", zh: "我六點半起床。", tokens: ["I", "get", "up", "at", "six", "thirty", "."] },
+  { id: 12, en: "Where were you yesterday?", zh: "你昨天在哪裡？", tokens: ["Where", "were", "you", "yesterday", "?"] },
+  { id: 13, en: "I visited a friend last night.", zh: "我昨晚去拜訪了一位朋友。", tokens: ["I", "visited", "a", "friend", "last", "night", "."] },
+  { id: 14, en: "How much are the pants?", zh: "這件長褲多少錢？", tokens: ["How", "much", "are", "the", "pants", "?"] },
+  { id: 15, en: "My favorite season is fall.", zh: "我最喜歡的季節是秋天。", tokens: ["My", "favorite", "season", "is", "fall", "."] }
+];
+
+// 整理所有單字項目
+const ALL_WORDS = [];
+RAW_PARTS.forEach((pObj, pIdx) => {
+  pObj.pages.forEach(([pageStr, words]) => {
+    words.forEach((w, wIdx) => {
+      ALL_WORDS.push({
+        id: `${pIdx}_${pageStr}_${w}_${wIdx}`,
+        word: w,
+        zh: ZH_DICT[w] || "",
+        part: pObj.part,
+        partIdx: pIdx,
+        page: pageStr
+      });
+    });
+  });
+});
+
+// 學習狀態
+const STORAGE_KEY = "eng_passport_adv_v1";
+window.state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+  mastered: [],      // word string array
+  wrongWords: [],    // word string array
+  completedSents: [] // sentence id array
+};
+let speechRate = 1.0;
+let hideZh = false;
+
+// 拼字練習狀態
+let spellList = [...ALL_WORDS];
+let spellIndex = 0;
+let spellSlots = [];
+let spellLocked = [];
+let spellTiles = [];
+
+// 句型練習狀態
+let sentIndex = 0;
+let zoneTokens = [];
+let poolTokens = [];
+let dragSource = null;
+
+function showToast(msg) {
+  const bar = document.getElementById("toastBar");
+  bar.textContent = msg;
+  bar.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => bar.classList.remove("show"), 2600);
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(window.state));
+  updateStatsUI();
+  if (window.firebaseReady && window.currentUser && window.fbSaveProgress) {
+    window.fbSaveProgress(window.currentUser.uid, window.state).catch(() => {});
+  }
+}
+
+window.mergeRemoteProgress = function(remote) {
+  if (!remote) return;
+  window.state.mastered = Array.from(new Set([...(window.state.mastered || []), ...(remote.mastered || [])]));
+  window.state.wrongWords = Array.from(new Set([...(window.state.wrongWords || []), ...(remote.wrongWords || [])]));
+  window.state.completedSents = Array.from(new Set([...(window.state.completedSents || []), ...(remote.completedSents || [])]));
+  saveState();
+  renderVocab();
+  renderSentenceOverview();
+};
+
+function updateStatsUI() {
+  const uniqueTotal = new Set(ALL_WORDS.map(x => x.word)).size;
+  document.getElementById("statTotalWords").textContent = uniqueTotal;
+  document.getElementById("statMastered").textContent = window.state.mastered.length;
+  document.getElementById("statWrong").textContent = window.state.wrongWords.length;
+  document.getElementById("statSent").textContent = window.state.completedSents.length;
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = speechRate;
+  window.speechSynthesis.speak(u);
+}
+
+function toggleSpeed() {
+  speechRate = speechRate === 1.0 ? 0.7 : 1.0;
+  const btn = document.getElementById("speedBtn");
+  btn.textContent = speechRate === 1.0 ? "🐢 語速：正常 (1.0x)" : "🐢 語速：慢速 (0.7x)";
+  btn.classList.toggle("active", speechRate === 0.7);
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+  if (el) el.classList.add("active");
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById(`sec-${tab}`).classList.add("active");
+  if (tab === "spell") renderSpellQuestion();
+  if (tab === "sentence") loadSentence(sentIndex);
+}
+
+function initFilters() {
+  const pf = document.getElementById("partFilter");
+  const sf = document.getElementById("spellScope");
+  RAW_PARTS.forEach((p, idx) => {
+    const opt1 = document.createElement("option");
+    opt1.value = idx;
+    opt1.textContent = p.part;
+    pf.appendChild(opt1);
+
+    const opt2 = document.createElement("option");
+    opt2.value = idx;
+    opt2.textContent = p.part;
+    sf.appendChild(opt2);
+  });
+}
+
+function toggleHideZh() {
+  hideZh = !hideZh;
+  const btn = document.getElementById("hideZhBtn");
+  btn.textContent = hideZh ? "👀 顯示全部中文" : "🙈 遮住中文自我考驗";
+  btn.classList.toggle("btn-primary", hideZh);
+  btn.classList.toggle("btn-soft", !hideZh);
+  renderVocab();
+}
+
+function toggleWrongMark(word, e) {
+  if (e) e.stopPropagation();
+  const idx = window.state.wrongWords.indexOf(word);
+  if (idx >= 0) window.state.wrongWords.splice(idx, 1);
+  else window.state.wrongWords.push(word);
+  saveState();
+  renderVocab();
+}
+
+function renderVocab() {
+  const partVal = document.getElementById("partFilter").value;
+  const statusVal = document.getElementById("statusFilter").value;
+  const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+  const container = document.getElementById("vocabContainer");
+  container.innerHTML = "";
+
+  RAW_PARTS.forEach((pObj, pIdx) => {
+    if (partVal !== "ALL" && String(pIdx) !== partVal) return;
+
+    const items = ALL_WORDS.filter(item => {
+      if (item.partIdx !== pIdx) return false;
+      if (kw && !item.word.toLowerCase().includes(kw) && !item.zh.includes(kw)) return false;
+      const isM = window.state.mastered.includes(item.word);
+      const isW = window.state.wrongWords.includes(item.word);
+      if (statusVal === "mastered" && !isM) return false;
+      if (statusVal === "unmastered" && isM) return false;
+      if (statusVal === "wrong" && !isW) return false;
+      return true;
+    });
+
+    if (items.length === 0) return;
+
+    const header = document.createElement("div");
+    header.className = "part-title";
+    header.innerHTML = `<span>${pObj.part}</span><span style="font-size:0.86rem;font-weight:700;">共 ${items.length} 字</span>`;
+    container.appendChild(header);
+
+    const grid = document.createElement("div");
+    grid.className = "vocab-grid";
+
+    items.forEach(item => {
+      const isM = window.state.mastered.includes(item.word);
+      const isW = window.state.wrongWords.includes(item.word);
+      const card = document.createElement("div");
+      card.className = `word-card ${isM ? "mastered" : ""} ${isW ? "wrong-mark" : ""}`;
+      card.innerHTML = `
+        <div>
+          <div class="wc-top">
+            <span class="page-tag">${item.page} ${isM ? "✅" : ""}</span>
+            <button class="star-btn" title="加入/移除錯題加強" onclick="toggleWrongMark('${item.word.replace(/'/g,"\\'")}', event)">${isW ? "⭐" : "☆"}</button>
+          </div>
+          <div class="wc-en">${item.word}</div>
+          <div class="wc-zh ${hideZh ? "hidden-zh" : ""}" onclick="this.classList.remove('hidden-zh')">${item.zh}</div>
+        </div>
+        <div class="wc-actions">
+          <button class="btn btn-soft" onclick="speakText('${item.word.replace(/'/g,"\\'")}')">🔊 發音</button>
+          <button class="btn btn-outline" onclick="practiceSingleWord('${item.id}')">✍️ 拼字</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+    container.appendChild(grid);
+  });
+
+  if (!container.innerHTML) {
+    container.innerHTML = `<div class="panel" style="text-align:center;color:#64748b;padding:36px;">找不到符合條件的單字，請調整篩選條件試試看！</div>`;
+  }
+}
+
+function practiceSingleWord(wordId) {
+  document.getElementById("spellScope").value = "ALL";
+  spellList = [...ALL_WORDS];
+  const idx = spellList.findIndex(w => w.id === wordId);
+  spellIndex = idx >= 0 ? idx : 0;
+  const tabBtn = document.querySelector('.nav-tab[data-tab="spell"]');
+  switchTab("spell", tabBtn);
+}
+
+// ================= 拼單字練習 =================
+function initSpellingList() {
+  const scope = document.getElementById("spellScope").value;
+  if (scope === "WRONG") {
+    spellList = ALL_WORDS.filter(w => window.state.wrongWords.includes(w.word));
+    if (spellList.length === 0) {
+      showToast("目前錯題清單是空的喔！已自動切回全部進階單字。");
+      document.getElementById("spellScope").value = "ALL";
+      spellList = [...ALL_WORDS];
+    }
+  } else if (scope === "ALL") {
+    spellList = [...ALL_WORDS];
+  } else {
+    spellList = ALL_WORDS.filter(w => String(w.partIdx) === scope);
+  }
+  spellIndex = 0;
+  renderSpellQuestion();
+}
+
+function renderSpellQuestion() {
+  if (spellList.length === 0) return;
+  const item = spellList[spellIndex];
+  const mode = document.getElementById("spellMode").value;
+  document.getElementById("spellCounter").textContent = `${spellIndex + 1} / ${spellList.length}`;
+  document.getElementById("spellPartTag").textContent = `${item.part}（${item.page}）`;
+  document.getElementById("spellZh").textContent = item.zh;
+
+  const fb = document.getElementById("spellFeedback");
+  fb.className = "feedback-banner";
+  fb.textContent = "";
+
+  const chars = item.word.split("");
+  spellSlots = chars.map(ch => (ch === " " || ch === "-") ? ch : "");
+  spellLocked = chars.map(ch => (ch === " " || ch === "-"));
+
+  const lettersOnly = chars.filter(ch => ch !== " " && ch !== "-");
+  let poolChars = [...lettersOnly];
+  if (mode === "tiles_hard") {
+    const alphabet = "abcdefghijklmnopqrstuvwxyz";
+    for (let i = 0; i < 2; i++) {
+      poolChars.push(alphabet[Math.floor(Math.random() * alphabet.length)]);
+    }
+  }
+  for (let i = poolChars.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [poolChars[i], poolChars[j]] = [poolChars[j], poolChars[i]];
+  }
+  spellTiles = poolChars.map((ch, idx) => ({ id: idx, char: ch, usedBySlot: -1 }));
+
+  renderSpellBoard();
+}
+
+function renderSpellBoard() {
+  const mode = document.getElementById("spellMode").value;
+  const slotsEl = document.getElementById("letterSlots");
+  slotsEl.innerHTML = "";
+
+  spellSlots.forEach((val, idx) => {
+    const div = document.createElement("div");
+    if (val === " ") {
+      div.className = "letter-slot space-slot";
+    } else if (val === "-") {
+      div.className = "letter-slot hyphen-slot";
+      div.textContent = "-";
+    } else {
+      div.className = `letter-slot ${val ? "filled" : ""} ${spellLocked[idx] ? "locked" : ""}`;
+      div.textContent = val;
+      div.onclick = () => removeSlotChar(idx);
+    }
+    slotsEl.appendChild(div);
+  });
+
+  const poolEl = document.getElementById("letterPool");
+  const qwertyEl = document.getElementById("qwertyPad");
+
+  if (mode === "keyboard") {
+    poolEl.style.display = "none";
+    qwertyEl.style.display = "flex";
+    renderQwerty();
+  } else {
+    poolEl.style.display = "flex";
+    qwertyEl.style.display = "none";
+    poolEl.innerHTML = "";
+    spellTiles.forEach(tile => {
+      const btn = document.createElement("div");
+      btn.className = `letter-tile ${tile.usedBySlot !== -1 ? "used" : ""}`;
+      btn.textContent = tile.char;
+      btn.onclick = () => pickTile(tile.id);
+      poolEl.appendChild(btn);
+    });
+  }
+}
+
+function renderQwerty() {
+  const rows = [
+    ["Q","W","E","R","T","Y","U","I","O","P"],
+    ["A","S","D","F","G","H","J","K","L"],
+    ["Z","X","C","V","B","N","M","⌫ 退格"]
+  ];
+  const qwertyEl = document.getElementById("qwertyPad");
+  qwertyEl.innerHTML = "";
+  rows.forEach(r => {
+    const rowDiv = document.createElement("div");
+    rowDiv.className = "qwerty-row";
+    r.forEach(k => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `q-key ${k.length > 1 ? "wide" : ""}`;
+      b.textContent = k;
+      b.onclick = () => {
+        if (k.startsWith("⌫")) backspaceSpell();
+        else inputKeyboardChar(k);
+      };
+      rowDiv.appendChild(b);
+    });
+    qwertyEl.appendChild(rowDiv);
+  });
+}
+
+function pickTile(tileId) {
+  const tile = spellTiles.find(t => t.id === tileId);
+  if (!tile || tile.usedBySlot !== -1) return;
+  const emptyIdx = spellSlots.findIndex((v, i) => v === "" && !spellLocked[i]);
+  if (emptyIdx === -1) return;
+  spellSlots[emptyIdx] = tile.char;
+  tile.usedBySlot = emptyIdx;
+  renderSpellBoard();
+}
+
+function removeSlotChar(slotIdx) {
+  if (spellLocked[slotIdx] || !spellSlots[slotIdx]) return;
+  const tile = spellTiles.find(t => t.usedBySlot === slotIdx);
+  if (tile) tile.usedBySlot = -1;
+  spellSlots[slotIdx] = "";
+  renderSpellBoard();
+}
+
+function inputKeyboardChar(ch) {
+  const targetWord = spellList[spellIndex].word;
+  const emptyIdx = spellSlots.findIndex((v, i) => v === "" && !spellLocked[i]);
+  if (emptyIdx === -1) return;
+  const expected = targetWord[emptyIdx];
+  spellSlots[emptyIdx] = (expected === ch.toUpperCase()) ? ch.toUpperCase() : ch.toLowerCase();
+  renderSpellBoard();
+}
+
+function backspaceSpell() {
+  for (let i = spellSlots.length - 1; i >= 0; i--) {
+    if (!spellLocked[i] && spellSlots[i] !== "") {
+      removeSlotChar(i);
+      break;
+    }
+  }
+}
+
+function clearSpellSlots() {
+  for (let i = 0; i < spellSlots.length; i++) {
+    if (!spellLocked[i]) {
+      const tile = spellTiles.find(t => t.usedBySlot === i);
+      if (tile) tile.usedBySlot = -1;
+      spellSlots[i] = "";
+    }
+  }
+  document.getElementById("spellFeedback").className = "feedback-banner";
+  renderSpellBoard();
+}
+
+function giveSpellHint() {
+  const target = spellList[spellIndex].word;
+  const idx = spellSlots.findIndex((v, i) => !spellLocked[i] && v !== target[i]);
+  if (idx === -1) return;
+  if (spellSlots[idx]) removeSlotChar(idx);
+  const needed = target[idx];
+  const matchTile = spellTiles.find(t => t.usedBySlot === -1 && t.char === needed);
+  if (matchTile) matchTile.usedBySlot = idx;
+  spellSlots[idx] = needed;
+  spellLocked[idx] = true;
+  renderSpellBoard();
+}
+
+function speakCurrentSpell() {
+  speakText(spellList[spellIndex].word);
+}
+
+function checkSpelling() {
+  const item = spellList[spellIndex];
+  const userAns = spellSlots.join("");
+  const fb = document.getElementById("spellFeedback");
+
+  if (userAns.toLowerCase() === item.word.toLowerCase()) {
+    fb.className = "feedback-banner ok";
+    fb.innerHTML = `🎉 太棒了！拼寫完全正確：<strong>${item.word}</strong>（${item.zh}）`;
+    speakText(item.word);
+    if (!window.state.mastered.includes(item.word)) {
+      window.state.mastered.push(item.word);
+    }
+    const wIdx = window.state.wrongWords.indexOf(item.word);
+    if (wIdx >= 0) window.state.wrongWords.splice(wIdx, 1);
+    saveState();
+    renderVocab();
+  } else {
+    fb.className = "feedback-banner err";
+    fb.innerHTML = `❌ 還差一點點喔！請檢查紅色框格的字母順序（已自動加入 ⭐ 錯題加強）。`;
+    const slotEls = document.querySelectorAll("#letterSlots .letter-slot");
+    item.word.split("").forEach((ch, i) => {
+      if (spellSlots[i].toLowerCase() !== ch.toLowerCase() && slotEls[i]) {
+        slotEls[i].classList.add("error-shake");
+      }
+    });
+    if (!window.state.wrongWords.includes(item.word)) {
+      window.state.wrongWords.push(item.word);
+      saveState();
+      renderVocab();
+    }
+  }
+}
+
+function prevSpell() {
+  spellIndex = (spellIndex - 1 + spellList.length) % spellList.length;
+  renderSpellQuestion();
+}
+function nextSpell() {
+  spellIndex = (spellIndex + 1) % spellList.length;
+  renderSpellQuestion();
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!document.getElementById("sec-spell").classList.contains("active")) return;
+  if (document.activeElement && ["INPUT","SELECT"].includes(document.activeElement.tagName)) return;
+  if (document.getElementById("spellMode").value !== "keyboard") return;
+  if (/^[a-zA-Z]$/.test(e.key)) {
+    inputKeyboardChar(e.key);
+  } else if (e.key === "Backspace") {
+    e.preventDefault();
+    backspaceSpell();
+  } else if (e.key === "Enter") {
+    checkSpelling();
+  }
+});
+
+// ================= 拖拉組句型 =================
+function loadSentence(idx) {
+  sentIndex = idx;
+  const s = SENTENCES[sentIndex];
+  document.getElementById("sentIdxLabel").textContent = sentIndex + 1;
+  document.getElementById("sentZhPrompt").textContent = s.zh;
+  const fb = document.getElementById("sentFeedback");
+  fb.className = "feedback-banner";
+  fb.textContent = "";
+
+  zoneTokens = [];
+  poolTokens = s.tokens.map((text, i) => ({ id: i, text }));
+  for (let i = poolTokens.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [poolTokens[i], poolTokens[j]] = [poolTokens[j], poolTokens[i]];
+  }
+  renderSentenceDragBoard();
+  renderSentenceOverview();
+}
+
+function renderSentenceDragBoard(wrongIndices = []) {
+  const zoneEl = document.getElementById("sentenceDropZone");
+  const poolEl = document.getElementById("sentenceWordPool");
+  zoneEl.innerHTML = "";
+  poolEl.innerHTML = "";
+
+  if (zoneTokens.length === 0) {
+    zoneEl.innerHTML = `<span style="color:#64748b;font-size:0.95rem;">請將下方的單字積木拖拉或點擊到這裡組句子...</span>`;
+  }
+
+  zoneTokens.forEach((tok, idx) => {
+    const chip = createWordChip(tok, "zone", idx, wrongIndices.includes(idx));
+    zoneEl.appendChild(chip);
+  });
+
+  poolTokens.forEach((tok, idx) => {
+    const chip = createWordChip(tok, "pool", idx, false);
+    poolEl.appendChild(chip);
+  });
+}
+
+function createWordChip(tok, area, idx, isWrong) {
+  const el = document.createElement("div");
+  el.className = `word-chip ${area === "zone" ? "in-zone" : ""} ${isWrong ? "wrong-pos" : ""}`;
+  el.textContent = tok.text;
+  el.draggable = true;
+
+  el.onclick = () => {
+    if (area === "pool") {
+      const [moved] = poolTokens.splice(idx, 1);
+      zoneTokens.push(moved);
+    } else {
+      const [moved] = zoneTokens.splice(idx, 1);
+      poolTokens.push(moved);
+    }
+    renderSentenceDragBoard();
+  };
+
+  el.ondragstart = (e) => {
+    dragSource = { area, idx };
+    e.dataTransfer.effectAllowed = "move";
+  };
+  el.ondragover = (e) => {
+    e.preventDefault();
+  };
+  el.ondrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!dragSource) return;
+    handleDropOnTarget(area, idx);
+    dragSource = null;
+  };
+
+  el.ontouchstart = () => { dragSource = { area, idx }; };
+  el.ontouchend = (e) => {
+    if (!dragSource) return;
+    const touch = e.changedTouches[0];
+    const target = document.elementFromPoint(touch.clientX, touch.clientY);
+    if (!target) { dragSource = null; return; }
+    const zoneEl = document.getElementById("sentenceDropZone");
+    const poolEl = document.getElementById("sentenceWordPool");
+    if (zoneEl.contains(target)) {
+      const chips = Array.from(zoneEl.querySelectorAll(".word-chip"));
+      const overIdx = chips.indexOf(target.closest(".word-chip"));
+      handleDropOnTarget("zone", overIdx >= 0 ? overIdx : zoneTokens.length);
+    } else if (poolEl.contains(target)) {
+      handleDropOnTarget("pool", poolTokens.length);
+    }
+    dragSource = null;
+  };
+
+  return el;
+}
+
+function handleDropOnTarget(targetArea, targetIdx) {
+  const { area: srcArea, idx: srcIdx } = dragSource;
+  if (srcArea === targetArea && srcIdx === targetIdx) return;
+
+  let moved;
+  if (srcArea === "pool") [moved] = poolTokens.splice(srcIdx, 1);
+  else [moved] = zoneTokens.splice(srcIdx, 1);
+
+  if (targetArea === "zone") {
+    const insertIdx = Math.min(Math.max(0, targetIdx), zoneTokens.length);
+    zoneTokens.splice(insertIdx, 0, moved);
+  } else {
+    poolTokens.push(moved);
+  }
+  renderSentenceDragBoard();
+}
+
+(function setupDropContainers() {
+  const zoneEl = document.getElementById("sentenceDropZone");
+  const poolEl = document.getElementById("sentenceWordPool");
+
+  zoneEl.ondragover = (e) => { e.preventDefault(); zoneEl.classList.add("drag-over"); };
+  zoneEl.ondragleave = () => zoneEl.classList.remove("drag-over");
+  zoneEl.ondrop = (e) => {
+    e.preventDefault();
+    zoneEl.classList.remove("drag-over");
+    if (!dragSource) return;
+    handleDropOnTarget("zone", zoneTokens.length);
+    dragSource = null;
+  };
+
+  poolEl.ondragover = (e) => e.preventDefault();
+  poolEl.ondrop = (e) => {
+    e.preventDefault();
+    if (!dragSource) return;
+    handleDropOnTarget("pool", poolTokens.length);
+    dragSource = null;
+  };
+})();
+
+function speakCurrentSentence() {
+  speakText(SENTENCES[sentIndex].en);
+}
+
+function resetCurrentSentence() {
+  loadSentence(sentIndex);
+}
+
+function checkSentence() {
+  const s = SENTENCES[sentIndex];
+  const fb = document.getElementById("sentFeedback");
+  if (zoneTokens.length < s.tokens.length) {
+    fb.className = "feedback-banner err";
+    fb.textContent = "⚠️ 還有單字積木留在下方喔，請全部放進句子組合區再檢查！";
+    return;
+  }
+
+  const wrongIndices = [];
+  zoneTokens.forEach((tok, i) => {
+    if (tok.text !== s.tokens[i]) wrongIndices.push(i);
+  });
+
+  if (wrongIndices.length === 0) {
+    fb.className = "feedback-banner ok";
+    fb.innerHTML = `🎉 恭喜過關！完整句子：<strong>${s.en}</strong>`;
+    speakText(s.en);
+    if (!window.state.completedSents.includes(s.id)) {
+      window.state.completedSents.push(s.id);
+      saveState();
+      renderSentenceOverview();
+    }
+    if (window.state.completedSents.length === SENTENCES.length) {
+      setTimeout(() => openCertModal(), 700);
+    }
+  } else {
+    fb.className = "feedback-banner err";
+    fb.textContent = "❌ 紅色積木的位置還不對喔！試著左右拖拉調整順序再檢查一次。";
+    renderSentenceDragBoard(wrongIndices);
+  }
+}
+
+function prevSentence() {
+  loadSentence((sentIndex - 1 + SENTENCES.length) % SENTENCES.length);
+}
+function nextSentence() {
+  loadSentence((sentIndex + 1) % SENTENCES.length);
+}
+
+function renderSentenceOverview() {
+  const listEl = document.getElementById("sentenceOverviewList");
+  listEl.innerHTML = "";
+  SENTENCES.forEach((s, idx) => {
+    const done = window.state.completedSents.includes(s.id);
+    const row = document.createElement("div");
+    row.className = "sentence-list-card";
+    row.style.borderColor = done ? "#4ade80" : "#e2e8f0";
+    row.style.background = done ? "#f7fee7" : "#fff";
+    row.innerHTML = `
+      <div style="display:flex;align-items:center;flex:1;min-width:240px;">
+        <span class="sent-num">${s.id}</span>
+        <div>
+          <div style="font-weight:800;font-size:1.05rem;color:#0f172a;">${s.en} ${done ? "✅" : ""}</div>
+          <div style="font-size:0.88rem;color:#475569;">${s.zh}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-soft" style="padding:6px 11px;font-size:0.84rem;" onclick="speakText('${s.en.replace(/'/g,"\\'")}')">🔊 朗讀</button>
+        <button class="btn btn-primary" style="padding:6px 11px;font-size:0.84rem;" onclick="loadSentence(${idx});window.scrollTo({top:0,behavior:'smooth'})">🧩 練習</button>
+      </div>
+    `;
+    listEl.appendChild(row);
+  });
+}
+
+// 證書彈窗
+function openCertModal() {
+  document.getElementById("certWords").textContent = window.state.mastered.length;
+  document.getElementById("certSents").textContent = window.state.completedSents.length;
+  const today = new Date();
+  document.getElementById("certDate").textContent = `${today.getFullYear()} 年 ${today.getMonth()+1} 月 ${today.getDate()} 日`;
+  const input = document.getElementById("certStudentName");
+  if (window.currentUser && !input.value) {
+    input.value = window.currentUser.displayName || "";
+  }
+  document.getElementById("certDisplayName").textContent = input.value.trim() || "自主學習小達人";
+  input.oninput = () => {
+    document.getElementById("certDisplayName").textContent = input.value.trim() || "自主學習小達人";
+  };
+  document.getElementById("certModal").classList.add("open");
+}
+function closeCertModal() {
+  document.getElementById("certModal").classList.remove("open");
+}
+
+function closeFirebaseGuide() {
+  document.getElementById("firebaseGuideModal").classList.remove("open");
+}
+
+function openResetModal() {
+  document.getElementById("resetConfirmModal").classList.add("open");
+}
+function closeResetModal() {
+  document.getElementById("resetConfirmModal").classList.remove("open");
+}
+function confirmResetProgress() {
+  window.state = { mastered: [], wrongWords: [], completedSents: [] };
+  saveState();
+  renderVocab();
+  renderSentenceOverview();
+  closeResetModal();
+  showToast("✅ 已清空並重設所有學習紀錄");
+}
+
+// Google 帳號登入 UI 與處理
+window.handleGoogleLogin = async function() {
+  if (!window.firebaseReady) {
+    document.getElementById("firebaseGuideModal").classList.add("open");
+    return;
+  }
+  try {
+    await window.fbSignIn();
+  } catch (err) {
+    showToast("登入未完成：" + (err.message || err));
+  }
+};
+
+window.updateAuthUI = function() {
+  const area = document.getElementById("authArea");
+  if (window.currentUser) {
+    const u = window.currentUser;
+    area.innerHTML = `
+      <div class="user-chip">
+        ${u.photoURL ? `<img src="${u.photoURL}" alt="avatar" />` : "👤"}
+        <span>${u.displayName || u.email}</span>
+        <button onclick="window.fbSignOut()" style="border:none;background:#fee2e2;color:#b91c1c;border-radius:999px;padding:3px 9px;font-size:0.78rem;font-weight:700;cursor:pointer;">登出</button>
+      </div>
+    `;
+  } else {
+    area.innerHTML = `<button class="pill-btn active" onclick="handleGoogleLogin()">🔐 Google 登入存進度</button>`;
+  }
+};
+
+// 啟動初始化
+initFilters();
+updateStatsUI();
+renderVocab();
+initSpellingList();
+loadSentence(0);
+</script>
+</body>
+</html>

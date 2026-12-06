@@ -716,9 +716,6 @@
     </div>
     <div class="header-tools">
       <button id="speedBtn" class="pill-btn" onclick="toggleSpeed()">🐢 語速：正常 (1.0x)</button>
-      <div id="authArea">
-        <button class="pill-btn active" onclick="handleGoogleLogin()">🔐 Google 登入存進度</button>
-      </div>
     </div>
   </div>
   <div class="nav-tabs">
@@ -1838,6 +1835,7 @@ window.handleGoogleLogin = async function() {
 
 window.updateAuthUI = function() {
   const area = document.getElementById("authArea");
+  if (!area) return;
   if (window.currentUser) {
     const u = window.currentUser;
     area.innerHTML = `
@@ -1848,7 +1846,7 @@ window.updateAuthUI = function() {
       </div>
     `;
   } else {
-    area.innerHTML = `<button class="pill-btn active" onclick="handleGoogleLogin()">🔐 Google 登入存進度</button>`;
+    area.innerHTML = "";
   }
 };
 

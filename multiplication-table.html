@@ -4,15 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>九九乘法練習 - 寶可夢進化版 V3.5</title>
-<style>*{box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}html,body{margin:0;padding:0;width:100%;min-height:760px;overflow-x:hidden;background:transparent}body{padding:8px;display:flex;align-items:flex-start;justify-content:center}.game-container{width:100%;max-width:560px;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1px solid #e2e8f0;border-radius:20px;padding:14px 14px 16px;box-shadow:0 12px 32px rgba(15,23,42,0.12)}#errBanner{display:none;background:#fee2e2;color:#b91c1c;border:1px solid #f87171;border-radius:10px;padding:8px 10px;font-size:12px;margin-bottom:10px;word-break:break-all}.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}.tab-btn{-webkit-appearance:none;appearance:none;border-radius:999px;border:1px solid #e2e8f0;padding:9px 18px;font-size:14px;cursor:pointer;background:#fff;color:#0f172a;box-shadow:0 4px 10px rgba(15,23,42,0.05);transition:transform .1s ease,box-shadow .1s ease}.tab-btn.active{border-color:#0ea5e9;box-shadow:0 0 0 3px rgba(14,165,233,0.18);font-weight:700}.page{display:none}.page.active{display:block}h1{margin:4px 0 4px;font-size:22px;text-align:center;color:#0f172a}.subtitle{text-align:center;font-size:13px;color:#64748b;margin-bottom:8px}.starter-select{display:flex;gap:10px;margin-bottom:10px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:6px 4px;scroll-snap-type:x mandatory}.starter-select::-webkit-scrollbar{height:7px}.starter-select::-webkit-scrollbar-thumb{background:rgba(15,23,42,0.18);border-radius:999px}.starter-card{width:68px;height:68px;border-radius:16px;background:#fff;border:2px solid transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s ease,opacity .15s ease;position:relative;flex:0 0 auto;scroll-snap-align:start;overflow:hidden}.starter-card img{width:100%;height:100%;object-fit:contain;transition:filter .25s ease}.starter-card.silhouette img{filter:brightness(0) opacity(0.75)}.starter-card.selected{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,0.3);opacity:1;transform:scale(1.05)}.starter-card.faded{opacity:0.35}.starter-card.disabled{opacity:0.18;cursor:not-allowed;filter:grayscale(35%)}.starter-card.disabled::after{content:"鎖";position:absolute;right:5px;bottom:5px;width:18px;height:18px;border-radius:999px;background:rgba(15,23,42,0.85);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}.pokemon-card{display:flex;align-items:center;gap:10px;background:#fff7ed;border-radius:14px;padding:8px 10px;margin-bottom:10px;border:1px solid #fed7aa}.pokemon-title{font-size:13px;font-weight:600;color:#9a3412;margin-bottom:2px}.pokemon-state{display:flex;align-items:center;gap:10px}.pokemon-img-wrap{width:155px;height:155px;border-radius:16px;background:#fee2e2;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}.pokemon-img-wrap img{width:100%;height:100%;object-fit:contain;transition:filter .3s ease}.pokemon-img-wrap.silhouette-1 img{filter:brightness(0) opacity(0.72)}.pokemon-img-wrap.silhouette-2 img{filter:brightness(0.28) drop-shadow(0 0 10px rgba(249,115,22,0.85))}.pokemon-img-wrap.evolving img{animation:evolve 0.45s ease-in-out}@keyframes evolve{0%{transform:scale(1);opacity:1}50%{transform:scale(0.4);opacity:0}100%{transform:scale(1);opacity:1}}.pokemon-text-main{font-size:16px;font-weight:700;color:#7c2d12}.pokemon-text-sub{font-size:12px;color:#9a3412;margin-top:4px;line-height:1.4}.settings-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:10px 12px;margin-bottom:10px}.settings-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap}.settings-label{font-size:13px;font-weight:700;color:#334155}.diff-hint{font-size:12px;font-weight:600;color:#0284c7;background:#e0f2fe;padding:3px 9px;border-radius:999px}.multiplier-pills{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-bottom:10px}@media (max-width:440px){.multiplier-pills{grid-template-columns:repeat(5,1fr)}}.mult-pill{-webkit-appearance:none;appearance:none;padding:8px 0;border-radius:12px;border:1.5px solid #cbd5e1;background-color:#ffffff;color:#334155;font-size:15px;font-weight:700;cursor:pointer;text-align:center;transition:all .12s ease;-webkit-tap-highlight-color:transparent}.mult-pill.active,.mult-pill.active:hover,.mult-pill.active:focus{background-color:#0284c7 !important;border-color:#0369a1 !important;color:#ffffff !important;box-shadow:0 4px 10px rgba(2,132,199,0.35)}.mult-pill.all-btn{background-color:#f1f5f9;border-color:#94a3b8;color:#0f172a;font-size:13px}.mult-pill.all-btn.active,.mult-pill.all-btn.active:hover,.mult-pill.all-btn.active:focus{background-color:#ea580c !important;border-color:#c2410c !important;color:#ffffff !important;box-shadow:0 4px 10px rgba(234,88,12,0.35)}.start-row{display:flex;justify-content:center}button{-webkit-appearance:none;appearance:none;border-radius:999px;border:none;padding:11px 28px;font-size:17px;font-weight:700;cursor:pointer;transition:transform .1s ease,box-shadow .1s ease}button:disabled{cursor:not-allowed;opacity:0.55;box-shadow:none !important;transform:none !important}.btn-primary{background:#0ea5e9;color:#fff;box-shadow:0 6px 14px rgba(14,165,233,0.4);width:100%;max-width:220px}.btn-secondary{background:#e2e8f0;color:#0f172a;padding:10px 20px;font-size:15px}.status-bar{display:flex;justify-content:space-between;align-items:center;margin:4px 4px 10px;font-size:13px;color:#475569;gap:10px;flex-wrap:wrap}.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:12px}.badge span{font-weight:600}.timer{font-variant-numeric:tabular-nums}.question-card{background:#f8fafc;border-radius:16px;padding:14px 14px 12px;margin-bottom:10px;min-height:88px;display:none;border:1px solid #e2e8f0}.question-card.active{display:block}.question-header{font-size:13px;color:#64748b;margin-bottom:4px}.question-text{font-size:26px;text-align:center;font-weight:800;color:#0f172a;margin-bottom:10px}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.option-btn{background:#fff;border-radius:14px;border:1px solid #e2e8f0;padding:13px 10px;font-size:18px;font-weight:700;color:#0f172a;box-shadow:0 4px 12px rgba(15,23,42,0.08);width:100%}.feedback{min-height:20px;font-size:13px;margin:6px 2px 0;font-weight:600}.feedback.correct{color:#16a34a}.feedback.wrong{color:#dc2626}.summary{display:none;margin-top:10px;border-top:1px dashed #e2e8f0;padding-top:10px}.summary-title{font-size:16px;font-weight:700;margin-bottom:4px;color:#0f172a}.summary-line{font-size:13px;color:#475569;margin-bottom:3px}.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 6px;border-radius:999px;background:#fef3c7;color:#92400e;margin-left:4px}.actions-row{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;flex-wrap:wrap}.collection-header{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px;gap:10px;flex-wrap:wrap}.collection-title{font-size:16px;font-weight:800;color:#0f172a}.collection-sub{font-size:12px;color:#64748b}.progress-wrap{background:#f1f5f9;border-radius:12px;padding:10px 12px;margin-bottom:12px;border:1px solid #e2e8f0}.progress-info{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#334155;margin-bottom:6px}.progress-bar-bg{width:100%;height:10px;background:#cbd5e1;border-radius:999px;overflow:hidden}.progress-bar-fill{height:100%;background:linear-gradient(90deg,#0ea5e9,#3b82f6);width:0%;transition:width 0.35s ease;border-radius:999px}.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.card{border:1px solid #e2e8f0;border-radius:16px;background:#fff;padding:10px;box-shadow:0 8px 20px rgba(15,23,42,0.06);display:flex;flex-direction:column;gap:6px;align-items:center;cursor:zoom-in}.card img{width:100%;height:90px;object-fit:contain}.card-name{font-size:12px;font-weight:700;color:#0f172a;text-align:center;line-height:1.2}.card-meta{font-size:11px;color:#64748b;text-align:center}.empty{margin-top:14px;padding:12px;border-radius:14px;background:#f8fafc;border:1px dashed #e2e8f0;color:#64748b;font-size:13px;text-align:center}#previewOverlay{position:fixed;inset:0;background:rgba(15,23,42,0.65);align-items:center;justify-content:center;padding:16px;z-index:9999;display:none}#previewOverlay.show{display:flex}#previewBox{width:min(420px,92vw);background:#fff;border-radius:20px;padding:14px 14px 12px;box-shadow:0 24px 60px rgba(0,0,0,0.35);position:relative}#previewClose{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;font-size:16px;padding:0}#previewImg{width:100%;height:280px;object-fit:contain;border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0}#previewName{margin-top:10px;font-weight:800;font-size:16px;color:#0f172a;text-align:center}#previewMeta{margin-top:4px;font-size:12px;color:#64748b;text-align:center}.version{text-align:right;font-size:11px;color:#94a3b8;margin-top:6px}@media (min-width:768px){body{padding:20px}.game-container{max-width:800px;padding:22px 24px 24px;border-radius:24px}.tab-btn{padding:12px 28px;font-size:17px}h1{font-size:28px}.subtitle{font-size:15px;margin-bottom:12px}.starter-card{width:88px;height:88px;border-radius:18px}.pokemon-card{padding:12px 16px;gap:14px}.pokemon-title{font-size:15px}.pokemon-img-wrap{width:175px;height:175px}.pokemon-text-main{font-size:19px}.pokemon-text-sub{font-size:14px}.settings-box{padding:14px 16px}.settings-label{font-size:15px}.diff-hint{font-size:14px;padding:4px 12px}.multiplier-pills{gap:10px;margin-bottom:14px}.mult-pill{padding:14px 0;font-size:19px;border-radius:14px}.mult-pill.all-btn{font-size:16px}.btn-primary{padding:16px 36px;font-size:21px;max-width:300px}.btn-secondary{padding:13px 26px;font-size:17px}.status-bar{font-size:15px}.badge{font-size:14px;padding:4px 10px}.question-card{padding:20px 20px 16px}.question-header{font-size:15px}.question-text{font-size:34px;margin-bottom:14px}.options{gap:14px}.option-btn{padding:20px 14px;font-size:24px;border-radius:16px}.feedback{font-size:15px}.summary-title{font-size:19px}.summary-line{font-size:15px}.collection-grid{grid-template-columns:repeat(4,1fr);gap:14px}.card img{height:110px}.card-name{font-size:14px}.card-meta{font-size:12px}}</style>
+<style>*{box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}html,body{margin:0;padding:0;width:100%;min-height:760px;overflow-x:hidden;background:transparent}body{padding:8px;display:flex;align-items:flex-start;justify-content:center}.game-container{width:100%;max-width:560px;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1px solid #e2e8f0;border-radius:20px;padding:14px 14px 16px;box-shadow:0 12px 32px rgba(15,23,42,0.12)}#errBanner{display:none;background:#fee2e2;color:#b91c1c;border:1px solid #f87171;border-radius:10px;padding:8px 10px;font-size:12px;margin-bottom:10px;word-break:break-all}.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}.tab-btn{-webkit-appearance:none;appearance:none;border-radius:999px;border:1px solid #e2e8f0;padding:9px 18px;font-size:14px;cursor:pointer;background:#fff;color:#0f172a;box-shadow:0 4px 10px rgba(15,23,42,0.05);transition:transform .1s ease,box-shadow .1s ease}.tab-btn.active{border-color:#0ea5e9;box-shadow:0 0 0 3px rgba(14,165,233,0.18);font-weight:700}.page{display:none}.page.active{display:block}h1{margin:4px 0 4px;font-size:22px;text-align:center;color:#0f172a}.subtitle{text-align:center;font-size:13px;color:#64748b;margin-bottom:8px}.starter-select{display:flex;gap:10px;margin-bottom:10px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:6px 4px;scroll-snap-type:x mandatory}.starter-select::-webkit-scrollbar{height:7px}.starter-select::-webkit-scrollbar-thumb{background:rgba(15,23,42,0.18);border-radius:999px}.starter-card{width:68px;height:68px;border-radius:16px;background:#fff;border:2px solid transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s ease,opacity .15s ease;position:relative;flex:0 0 auto;scroll-snap-align:start;overflow:hidden}.starter-card img{width:100%;height:100%;object-fit:contain;transition:filter .25s ease}.starter-card.silhouette img{filter:brightness(0) opacity(0.75)}.starter-card.selected{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,0.3);opacity:1;transform:scale(1.05)}.starter-card.faded{opacity:0.35}.starter-card.disabled{opacity:0.18;cursor:not-allowed;filter:grayscale(35%)}.starter-card.disabled::after{content:"鎖";position:absolute;right:5px;bottom:5px;width:18px;height:18px;border-radius:999px;background:rgba(15,23,42,0.85);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}.pokemon-card{display:flex;align-items:center;gap:10px;background:#fff7ed;border-radius:14px;padding:8px 10px;margin-bottom:10px;border:1px solid #fed7aa}.pokemon-title{font-size:13px;font-weight:600;color:#9a3412;margin-bottom:2px}.pokemon-state{display:flex;align-items:center;gap:10px}.pokemon-img-wrap{width:155px;height:155px;border-radius:16px;background:#fee2e2;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}.pokemon-img-wrap img{width:100%;height:100%;object-fit:contain;transition:filter .3s ease}.pokemon-img-wrap.silhouette-1 img{filter:brightness(0) opacity(0.72)}.pokemon-img-wrap.silhouette-2 img{filter:brightness(0.28) drop-shadow(0 0 10px rgba(249,115,22,0.85))}.pokemon-img-wrap.evolving img{animation:evolve 0.45s ease-in-out}@keyframes evolve{0%{transform:scale(1);opacity:1}50%{transform:scale(0.4);opacity:0}100%{transform:scale(1);opacity:1}}.pokemon-text-main{font-size:16px;font-weight:700;color:#7c2d12}.pokemon-text-sub{font-size:12px;color:#9a3412;margin-top:4px;line-height:1.4}.settings-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:10px 12px;margin-bottom:10px}.settings-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap}.settings-label{font-size:13px;font-weight:700;color:#334155}.diff-hint{font-size:12px;font-weight:600;color:#0284c7;background:#e0f2fe;padding:3px 9px;border-radius:999px}.multiplier-pills{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-bottom:10px}@media (max-width:440px){.multiplier-pills{grid-template-columns:repeat(5,1fr)}}.mult-pill{-webkit-appearance:none;appearance:none;padding:8px 0;border-radius:12px;border:1.5px solid #cbd5e1;background-color:#ffffff;color:#334155;font-size:15px;font-weight:700;cursor:pointer;text-align:center;transition:all .12s ease;-webkit-tap-highlight-color:transparent}.mult-pill.active,.mult-pill.active:hover,.mult-pill.active:focus{background-color:#0284c7 !important;border-color:#0369a1 !important;color:#ffffff !important;box-shadow:0 4px 10px rgba(2,132,199,0.35)}.mult-pill.all-btn{background-color:#f1f5f9;border-color:#94a3b8;color:#0f172a;font-size:13px}.mult-pill.all-btn.active,.mult-pill.all-btn.active:hover,.mult-pill.all-btn.active:focus{background-color:#ea580c !important;border-color:#c2410c !important;color:#ffffff !important;box-shadow:0 4px 10px rgba(234,88,12,0.35)}.start-row{display:flex;justify-content:center}button{-webkit-appearance:none;appearance:none;border-radius:999px;border:none;padding:11px 28px;font-size:17px;font-weight:700;cursor:pointer;transition:transform .1s ease,box-shadow .1s ease}button:disabled{cursor:not-allowed;opacity:0.55;box-shadow:none !important;transform:none !important}.btn-primary{background:#0ea5e9;color:#fff;box-shadow:0 6px 14px rgba(14,165,233,0.4);width:100%;max-width:220px}.btn-secondary{background:#e2e8f0;color:#0f172a;padding:10px 20px;font-size:15px}.status-bar{display:flex;justify-content:space-between;align-items:center;margin:4px 4px 10px;font-size:13px;color:#475569;gap:10px;flex-wrap:wrap}.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:12px}.badge span{font-weight:600}.timer{font-variant-numeric:tabular-nums}.question-card{background:#f8fafc;border-radius:16px;padding:14px 14px 12px;margin-bottom:10px;min-height:88px;display:none;border:1px solid #e2e8f0}.question-card.active{display:block}.question-header{font-size:13px;color:#64748b;margin-bottom:4px}.question-text{font-size:26px;text-align:center;font-weight:800;color:#0f172a;margin-bottom:10px}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.option-btn{background:#fff;border-radius:14px;border:1px solid #e2e8f0;padding:13px 10px;font-size:18px;font-weight:700;color:#0f172a;box-shadow:0 4px 12px rgba(15,23,42,0.08);width:100%}.feedback{min-height:20px;font-size:13px;margin:6px 2px 0;font-weight:600}.feedback.correct{color:#16a34a}.feedback.wrong{color:#dc2626}.summary{display:none;margin-top:10px;border-top:1px dashed #e2e8f0;padding-top:10px}.summary-title{font-size:16px;font-weight:700;margin-bottom:4px;color:#0f172a}.summary-line{font-size:13px;color:#475569;margin-bottom:3px}.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 6px;border-radius:999px;background:#fef3c7;color:#92400e;margin-left:4px}.actions-row{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;flex-wrap:wrap}.collection-header{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px;gap:10px;flex-wrap:wrap}.collection-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.btn-sm{padding:8px 14px;font-size:13px}.btn-sort-active{background:#0ea5e9;color:#fff;box-shadow:0 4px 10px rgba(14,165,233,0.35)}.btn-danger-soft{background:#fee2e2;color:#b91c1c}.collection-title{font-size:16px;font-weight:800;color:#0f172a}.collection-sub{font-size:12px;color:#64748b}.progress-wrap{background:#f1f5f9;border-radius:12px;padding:10px 12px;margin-bottom:12px;border:1px solid #e2e8f0}.progress-info{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#334155;margin-bottom:6px}.progress-bar-bg{width:100%;height:10px;background:#cbd5e1;border-radius:999px;overflow:hidden}.progress-bar-fill{height:100%;background:linear-gradient(90deg,#0ea5e9,#3b82f6);width:0%;transition:width 0.35s ease;border-radius:999px}.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.card{border:1px solid #e2e8f0;border-radius:16px;background:#fff;padding:10px;box-shadow:0 8px 20px rgba(15,23,42,0.06);display:flex;flex-direction:column;gap:6px;align-items:center;cursor:zoom-in;position:relative;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.collection-grid.sort-mode .card{cursor:grab;border:1.5px dashed #38bdf8;touch-action:none;user-select:none;-webkit-user-select:none}.collection-grid.sort-mode .card::after{content:"⋮⋮";position:absolute;top:6px;right:8px;font-size:12px;color:#94a3b8;font-weight:700;letter-spacing:1px}.collection-grid.sort-mode .card.drag-placeholder{opacity:0.25;transform:scale(0.96);border-color:#0ea5e9}.drag-ghost{position:fixed;z-index:10000;pointer-events:none;opacity:0.92;transform:scale(1.06);box-shadow:0 16px 36px rgba(14,165,233,0.32);border:2px solid #0ea5e9;border-radius:16px;background:#fff;margin:0}#confirmOverlay{position:fixed;inset:0;background:rgba(15,23,42,0.6);align-items:center;justify-content:center;padding:16px;z-index:10001;display:none}#confirmOverlay.show{display:flex}#confirmBox{width:min(340px,90vw);background:#fff;border-radius:20px;padding:18px 16px 16px;box-shadow:0 24px 60px rgba(0,0,0,0.35);text-align:center}#confirmTitle{font-size:17px;font-weight:800;color:#0f172a;margin-bottom:6px}#confirmMsg{font-size:13px;color:#475569;line-height:1.5;margin-bottom:14px}#confirmBtns{display:flex;gap:10px;justify-content:center}#confirmBtns button{flex:1;padding:10px 14px;font-size:14px}.card img{width:100%;height:90px;object-fit:contain}.card-name{font-size:12px;font-weight:700;color:#0f172a;text-align:center;line-height:1.2}.card-meta{font-size:11px;color:#64748b;text-align:center}.empty{margin-top:14px;padding:12px;border-radius:14px;background:#f8fafc;border:1px dashed #e2e8f0;color:#64748b;font-size:13px;text-align:center}#previewOverlay{position:fixed;inset:0;background:rgba(15,23,42,0.65);align-items:center;justify-content:center;padding:16px;z-index:9999;display:none}#previewOverlay.show{display:flex}#previewBox{width:min(420px,92vw);background:#fff;border-radius:20px;padding:14px 14px 12px;box-shadow:0 24px 60px rgba(0,0,0,0.35);position:relative}#previewClose{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;font-size:16px;padding:0}#previewImg{width:100%;height:280px;object-fit:contain;border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0}#previewName{margin-top:10px;font-weight:800;font-size:16px;color:#0f172a;text-align:center}#previewMeta{margin-top:4px;font-size:12px;color:#64748b;text-align:center}.version{text-align:right;font-size:11px;color:#94a3b8;margin-top:6px}@media (min-width:768px){body{padding:20px}.game-container{max-width:800px;padding:22px 24px 24px;border-radius:24px}.tab-btn{padding:12px 28px;font-size:17px}h1{font-size:28px}.subtitle{font-size:15px;margin-bottom:12px}.starter-card{width:88px;height:88px;border-radius:18px}.pokemon-card{padding:12px 16px;gap:14px}.pokemon-title{font-size:15px}.pokemon-img-wrap{width:175px;height:175px}.pokemon-text-main{font-size:19px}.pokemon-text-sub{font-size:14px}.settings-box{padding:14px 16px}.settings-label{font-size:15px}.diff-hint{font-size:14px;padding:4px 12px}.multiplier-pills{gap:10px;margin-bottom:14px}.mult-pill{padding:14px 0;font-size:19px;border-radius:14px}.mult-pill.all-btn{font-size:16px}.btn-primary{padding:16px 36px;font-size:21px;max-width:300px}.btn-secondary{padding:13px 26px;font-size:17px}.status-bar{font-size:15px}.badge{font-size:14px;padding:4px 10px}.question-card{padding:20px 20px 16px}.question-header{font-size:15px}.question-text{font-size:34px;margin-bottom:14px}.options{gap:14px}.option-btn{padding:20px 14px;font-size:24px;border-radius:16px}.feedback{font-size:15px}.summary-title{font-size:19px}.summary-line{font-size:15px}.collection-grid{grid-template-columns:repeat(4,1fr);gap:14px}.card img{height:110px}.card-name{font-size:14px}.card-meta{font-size:12px}}</style>
 </head>
 <body>
 <div class="game-container">
 <div id="errBanner"></div>
 <div class="tabs"><button id="tabGame" class="tab-btn active">遊戲</button><button id="tabCollection" class="tab-btn">收集</button></div>
 <div id="pageGame" class="page active"><h1>九九乘法練習</h1><div class="subtitle">選寶可夢（左右滑動）→ 勾選乘數 → 開始挑戰</div><div class="starter-select" id="starterSelect"></div><div class="pokemon-card"><div><div class="pokemon-title">寶可夢進化狀態</div><div class="pokemon-state"><div class="pokemon-img-wrap"><img id="pokemonImage" alt="" /></div><div><div class="pokemon-text-main" id="pokemonName"></div><div class="pokemon-text-sub" id="pokemonDesc"></div></div></div></div></div><div class="settings-box"><div class="settings-header"><span class="settings-label">選擇乘數（可複選）：</span><span class="diff-hint" id="difficultyHint">難度 Lv.1（已選 1 個）</span></div><div class="multiplier-pills" id="multiplierPills"><button type="button" class="mult-pill" data-val="2">2</button><button type="button" class="mult-pill active" data-val="3">3</button><button type="button" class="mult-pill" data-val="4">4</button><button type="button" class="mult-pill" data-val="5">5</button><button type="button" class="mult-pill" data-val="6">6</button><button type="button" class="mult-pill" data-val="7">7</button><button type="button" class="mult-pill" data-val="8">8</button><button type="button" class="mult-pill" data-val="9">9</button><button type="button" class="mult-pill all-btn" id="toggleAllBtn">全選</button></div><div class="start-row"><button id="startBtn" class="btn-primary">開始測驗</button></div></div><div class="status-bar"><div><span class="badge">題目：<span id="questionCount">0 / 9</span></span></div><div class="timer">時間：<span id="timeDisplay">0.0</span> 秒</div></div><div id="questionCard" class="question-card"><div class="question-header" id="questionHeader"></div><div class="question-text" id="questionText"></div><div class="options" id="optionsContainer"></div><div id="feedback" class="feedback"></div></div><div class="summary" id="summary"><div class="summary-title">測驗結果 <span id="summaryBadge" class="tag"></span></div><div class="summary-line">總題數：<span id="sumTotal"></span></div><div class="summary-line">答對題數：<span id="sumCorrect"></span></div><div class="summary-line">總花費時間：<span id="sumTime"></span> 秒（平均每題 <span id="sumAvgTime" style="font-weight:700; color:#0284c7;"></span> 秒）</div><div style="margin-top:8px;"><div class="summary-line" id="wrongInfo" style="margin-bottom:4px; font-weight:600;"></div><div id="noWrongMsg" class="summary-line" style="display:none; color:#16a34a;">太厲害了！全部答對 🎉</div></div><div class="actions-row"><button id="reviewBtn" class="btn-secondary" style="display:none;">錯題練習</button><button id="restartBtn" class="btn-secondary">重新開始</button></div></div><div class="version">版本：V3.5（Apps Script 專用純淨版）</div></div>
-<div id="pageCollection" class="page"><div class="collection-header"><div><div class="collection-title">卡片收集</div><div class="collection-sub">每次測驗最多拿 1 張（只記錄 Lv.3 以上）｜點卡片可放大</div></div><button id="clearCollectionBtn" class="btn-secondary" style="padding:8px 14px; font-size:13px;">清空收藏</button></div><div class="progress-wrap"><div class="progress-info"><span>總收集進度</span><span id="collectionProgressText">已收集 0 / 0 張 (0%)</span></div><div class="progress-bar-bg"><div id="collectionProgressFill" class="progress-bar-fill"></div></div></div><div id="collectionEmpty" class="empty" style="display:none;">目前還沒有收藏卡片～先去完成一次測驗並達到 Lv.3 以上吧！</div><div id="collectionGrid" class="collection-grid"></div></div>
-</div><div id="previewOverlay"><div id="previewBox"><button id="previewClose" aria-label="close">✕</button><img id="previewImg" alt="" /><div id="previewName"></div><div id="previewMeta"></div></div></div>
+<div id="pageCollection" class="page"><div class="collection-header"><div><div class="collection-title">卡片收集</div><div id="collectionSub" class="collection-sub">每次測驗最多拿 1 張（只記錄 Lv.3 以上）｜點卡片可放大</div></div><div class="collection-actions"><button id="toggleSortBtn" class="btn-secondary btn-sm">調整順序</button><button id="resetSortBtn" class="btn-secondary btn-sm" style="display:none;">重設順序</button></div></div><div class="progress-wrap"><div class="progress-info"><span>總收集進度</span><span id="collectionProgressText">已收集 0 / 0 張 (0%)</span></div><div class="progress-bar-bg"><div id="collectionProgressFill" class="progress-bar-fill"></div></div></div><div id="collectionEmpty" class="empty" style="display:none;">目前還沒有收藏卡片～先去完成一次測驗並達到 Lv.3 以上吧！</div><div id="collectionGrid" class="collection-grid"></div></div>
+</div><div id="previewOverlay"><div id="previewBox"><button id="previewClose" aria-label="close">✕</button><img id="previewImg" alt="" /><div id="previewName"></div><div id="previewMeta"></div></div></div><div id="confirmOverlay"><div id="confirmBox"><div id="confirmTitle">重設排列順序</div><div id="confirmMsg">確定要清除自訂順序，恢復成預設排列嗎？</div><div id="confirmBtns"><button id="confirmCancelBtn" class="btn-secondary">取消</button><button id="confirmOkBtn" class="btn-secondary btn-danger-soft">確定重設</button></div></div></div>
 <script>
 window.onerror=function(msg,src,line){
 var b=document.getElementById("errBanner");
@@ -72,10 +72,30 @@ pokemonGroups[r[0]]={minDifficulty:r[1],coverLevel:r[2],stages:st};
 
 function resolveImgUrl(u){return u||CONFIG.PLACEHOLDER_IMG;}
 var COLLECTION_KEY="pokemonCollection_v4";
+var COLLECTION_ORDER_KEY="pokemonCollectionOrder_v1";
 function loadCollection(){try{var r=safeStorage.getItem(COLLECTION_KEY);if(!r)return{};var o=JSON.parse(r);return(o&&typeof o==="object")?o:{};}catch(e){return{};}}
 function isGroupCollected(k){var col=loadCollection();return!!(col[k]&&Object.keys(col[k]).length>0);}
 function saveCollection(c){safeStorage.setItem(COLLECTION_KEY,JSON.stringify(c));}
-function clearCollection(){safeStorage.removeItem(COLLECTION_KEY);}
+function clearCollection(){safeStorage.removeItem(COLLECTION_KEY);clearCollectionOrder();}
+function loadCollectionOrder(){try{var r=safeStorage.getItem(COLLECTION_ORDER_KEY);if(!r)return[];var a=JSON.parse(r);return Array.isArray(a)?a:[];}catch(e){return[];}}
+function saveCollectionOrder(arr){safeStorage.setItem(COLLECTION_ORDER_KEY,JSON.stringify(arr));}
+function clearCollectionOrder(){safeStorage.removeItem(COLLECTION_ORDER_KEY);}
+function getCardId(c){return c.group+"::"+c.name;}
+function sortCardsWithCustomOrder(cards){
+cards.sort(function(a,b){return a.group!==b.group?a.group.localeCompare(b.group,"zh-Hant"):a.level-b.level;});
+var custom=loadCollectionOrder();
+if(!custom.length)return cards;
+var pos={};
+for(var i=0;i<custom.length;i++)pos[custom[i]]=i;
+var ordered=[],added=[];
+for(var j=0;j<cards.length;j++){
+var id=getCardId(cards[j]);
+if(Object.prototype.hasOwnProperty.call(pos,id))ordered.push(cards[j]);
+else added.push(cards[j]);
+}
+ordered.sort(function(a,b){return pos[getCardId(a)]-pos[getCardId(b)];});
+return ordered.concat(added);
+}
 function getTotalCollectibleCount(){
 var s={},c=0,keys=Object.keys(pokemonGroups);
 for(var i=0;i<keys.length;i++){
@@ -110,19 +130,28 @@ var sumTimeEl=document.getElementById("sumTime"),sumAvgTimeEl=document.getElemen
 var wrongInfoEl=document.getElementById("wrongInfo"),noWrongMsg=document.getElementById("noWrongMsg");
 var pokemonImage=document.getElementById("pokemonImage"),pokemonName=document.getElementById("pokemonName"),pokemonDesc=document.getElementById("pokemonDesc");
 var pokemonImgWrap=document.querySelector(".pokemon-img-wrap");
-var collectionGrid=document.getElementById("collectionGrid"),collectionEmpty=document.getElementById("collectionEmpty"),clearCollectionBtn=document.getElementById("clearCollectionBtn");
+var collectionGrid=document.getElementById("collectionGrid"),collectionEmpty=document.getElementById("collectionEmpty");
+var collectionSub=document.getElementById("collectionSub"),toggleSortBtn=document.getElementById("toggleSortBtn"),resetSortBtn=document.getElementById("resetSortBtn");
+var confirmOverlay=document.getElementById("confirmOverlay"),confirmCancelBtn=document.getElementById("confirmCancelBtn"),confirmOkBtn=document.getElementById("confirmOkBtn");
 var collectionProgressText=document.getElementById("collectionProgressText"),collectionProgressFill=document.getElementById("collectionProgressFill");
 var previewOverlay=document.getElementById("previewOverlay"),previewClose=document.getElementById("previewClose");
 var previewImg=document.getElementById("previewImg"),previewName=document.getElementById("previewName"),previewMeta=document.getElementById("previewMeta");
+var isSortMode=false;
 
 function openPreview(o){previewImg.src=resolveImgUrl(o.img);previewImg.alt=o.name||"";previewName.textContent=o.name||"";previewMeta.textContent=o.meta||"";previewOverlay.classList.add("show");}
 function closePreview(){previewOverlay.classList.remove("show");}
+function openConfirmReset(){confirmOverlay.classList.add("show");}
+function closeConfirmReset(){confirmOverlay.classList.remove("show");}
 previewClose.addEventListener("click",closePreview);
 previewOverlay.addEventListener("click",function(e){if(e.target===previewOverlay)closePreview();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closePreview();});
+confirmCancelBtn.addEventListener("click",closeConfirmReset);
+confirmOverlay.addEventListener("click",function(e){if(e.target===confirmOverlay)closeConfirmReset();});
+confirmOkBtn.addEventListener("click",function(){clearCollectionOrder();closeConfirmReset();isSortMode=false;renderCollection();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closePreview();closeConfirmReset();}});
 
 function showPage(w){
 var isG=(w==="game");
+if(isG)isSortMode=false;
 tabGame.classList.toggle("active",isG);tabCollection.classList.toggle("active",!isG);
 pageGame.classList.toggle("active",isG);pageCollection.classList.toggle("active",!isG);
 if(!isG)renderCollection();
@@ -130,30 +159,109 @@ if(!isG)renderCollection();
 tabGame.addEventListener("click",function(){showPage("game");});
 tabCollection.addEventListener("click",function(){showPage("collection");});
 
+function updateSortUI(cardCount){
+toggleSortBtn.textContent=isSortMode?"完成":"調整順序";
+toggleSortBtn.classList.toggle("btn-sort-active",isSortMode);
+toggleSortBtn.disabled=(!isSortMode&&cardCount<2);
+collectionGrid.classList.toggle("sort-mode",isSortMode);
+collectionSub.textContent=isSortMode?"拖曳卡片即可調整順序，完成後請按「完成」儲存":"每次測驗最多拿 1 張（只記錄 Lv.3 以上）｜點卡片可放大";
+resetSortBtn.style.display=(loadCollectionOrder().length>0&&cardCount>0)?"":"none";
+}
+
+function getDomCardOrder(){
+var arr=[],items=collectionGrid.children;
+for(var i=0;i<items.length;i++){
+if(items[i].dataset.cardId)arr.push(items[i].dataset.cardId);
+}
+return arr;
+}
+
+function getLatestCardImg(g,name,fallback){
+var grp=pokemonGroups[g];
+if(grp&&grp.stages){
+for(var i=0;i<grp.stages.length;i++){
+if(grp.stages[i].name===name&&!grp.stages[i].silhouette)return resolveImgUrl(grp.stages[i].img);
+}
+}
+return resolveImgUrl(fallback);
+}
+
 function renderCollection(){
 var col=loadCollection();collectionGrid.innerHTML="";
 var cards=[],gs=Object.keys(col);
 for(var i=0;i<gs.length;i++){
 var g=gs[i],b=col[g]||{},ns=Object.keys(b);
-for(var j=0;j<ns.length;j++){cards.push({group:g,name:ns[j],level:b[ns[j]].level,img:b[ns[j]].img});}
+for(var j=0;j<ns.length;j++){cards.push({group:g,name:ns[j],level:b[ns[j]].level,img:getLatestCardImg(g,ns[j],b[ns[j]].img)});}
 }
 var tot=getTotalCollectibleCount(),cnt=cards.length,pct=tot>0?Math.min(100,Math.round((cnt/tot)*100)):0;
 collectionProgressText.textContent="已收集 "+cnt+" / "+tot+" 張 ("+pct+"%)";
 collectionProgressFill.style.width=pct+"%";
-cards.sort(function(a,b){return a.group!==b.group?a.group.localeCompare(b.group,"zh-Hant"):a.level-b.level;});
+cards=sortCardsWithCustomOrder(cards);
+updateSortUI(cards.length);
 if(cards.length===0){collectionEmpty.style.display="block";return;}
 collectionEmpty.style.display="none";
 for(var k=0;k<cards.length;k++){
 var c=cards[k],div=document.createElement("div");
-div.className="card";div.dataset.img=c.img;div.dataset.name=c.name;div.dataset.meta=c.group+" · Lv."+c.level;
-var img=document.createElement("img");img.src=resolveImgUrl(c.img);img.alt=c.name;img.onerror=function(){this.src=CONFIG.PLACEHOLDER_IMG;};
+div.className="card";div.dataset.cardId=getCardId(c);div.dataset.img=c.img;div.dataset.name=c.name;div.dataset.meta=c.group+" · Lv."+c.level;
+var img=document.createElement("img");img.src=resolveImgUrl(c.img);img.alt=c.name;img.draggable=false;img.onerror=function(){this.src=CONFIG.PLACEHOLDER_IMG;};
 var ne=document.createElement("div");ne.className="card-name";ne.textContent=c.name;
 var me=document.createElement("div");me.className="card-meta";me.textContent=c.group+" · Lv."+c.level;
 div.appendChild(img);div.appendChild(ne);div.appendChild(me);collectionGrid.appendChild(div);
 }
 }
-collectionGrid.addEventListener("click",function(e){var c=e.target.closest(".card");if(c)openPreview({img:c.dataset.img,name:c.dataset.name,meta:c.dataset.meta});});
-clearCollectionBtn.addEventListener("click",function(){if(confirm("確定要清空所有已收集的寶可夢卡片嗎？")){clearCollection();renderCollection();buildStarterSelectFromGroups();}});
+collectionGrid.addEventListener("click",function(e){if(isSortMode)return;var c=e.target.closest(".card");if(c)openPreview({img:c.dataset.img,name:c.dataset.name,meta:c.dataset.meta});});
+toggleSortBtn.addEventListener("click",function(){
+if(isSortMode){saveCollectionOrder(getDomCardOrder());isSortMode=false;renderCollection();}
+else{isSortMode=true;updateSortUI(collectionGrid.children.length);}
+});
+resetSortBtn.addEventListener("click",function(){openConfirmReset();});
+
+(function initDragSort(){
+var dragCard=null,ghost=null,offX=0,offY=0;
+function onMove(ev){
+if(!dragCard||!ghost)return;
+ghost.style.left=(ev.clientX-offX)+"px";
+ghost.style.top=(ev.clientY-offY)+"px";
+var el=document.elementFromPoint(ev.clientX,ev.clientY);
+var target=el?el.closest("#collectionGrid .card"):null;
+if(target&&target!==dragCard){
+var kids=collectionGrid.children;
+var dragIdx=Array.prototype.indexOf.call(kids,dragCard);
+var targetIdx=Array.prototype.indexOf.call(kids,target);
+if(dragIdx<targetIdx)collectionGrid.insertBefore(dragCard,target.nextSibling);
+else collectionGrid.insertBefore(dragCard,target);
+}
+}
+function onUp(){
+if(dragCard)dragCard.classList.remove("drag-placeholder");
+if(ghost&&ghost.parentNode)ghost.parentNode.removeChild(ghost);
+dragCard=null;ghost=null;
+window.removeEventListener("pointermove",onMove);
+window.removeEventListener("pointerup",onUp);
+window.removeEventListener("pointercancel",onUp);
+}
+collectionGrid.addEventListener("pointerdown",function(e){
+if(!isSortMode)return;
+var card=e.target.closest(".card");
+if(!card)return;
+e.preventDefault();
+dragCard=card;
+var rect=card.getBoundingClientRect();
+offX=e.clientX-rect.left;
+offY=e.clientY-rect.top;
+ghost=card.cloneNode(true);
+ghost.className="card drag-ghost";
+ghost.style.width=rect.width+"px";
+ghost.style.height=rect.height+"px";
+ghost.style.left=rect.left+"px";
+ghost.style.top=rect.top+"px";
+document.body.appendChild(ghost);
+card.classList.add("drag-placeholder");
+window.addEventListener("pointermove",onMove);
+window.addEventListener("pointerup",onUp);
+window.addEventListener("pointercancel",onUp);
+});
+})();
 
 var selectedMultipliers=[3],multiplierDeck=[],deckIndex=0;
 function hasMult(v){return selectedMultipliers.indexOf(v)!==-1;}
